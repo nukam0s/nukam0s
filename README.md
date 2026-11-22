@@ -56,6 +56,7 @@
 - [Pollinations-local-private-app](https://github.com/nukam0s/Pollinations-local-private-app) — Single-file browser client for the Pollinations API: chat, image/video generation, gallery, model pricing and balance checks.
 - [RSEM-Escala](https://github.com/nukam0s/RSEM-Escala) — Flutter app showing the RSEM nursing shift roster from Google Sheets, with offline cache, shift reminders and quick notes.
 - [RSEM-Fisio](https://github.com/nukam0s/RSEM-Fisio) — Offline Flask app for a physiotherapy clinic: appointment calendar, patient records, price list and PDF invoicing.
+- [rsem-mapa-de-inventario](https://github.com/nukam0s/rsem-mapa-de-inventario) — Flask/SQLite interactive RSEM room-occupancy map and item inventory: drag-and-drop per room/resident, per-profile permissions, approval requests, history and Excel export.
 - [videosatellite](https://github.com/nukam0s/videosatellite) — Framework-free PHP 8/SQLite website and backoffice CMS for a Sesimbra telecom/security installer, incl. solar simulator and quotes.
 
 **Tools & scripts**
@@ -77,4 +78,4 @@
 
 ## Note
 
-Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 38 repositories (6 public, 32 private) are original work: none is archived and none is a fork.
+Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 39 repositories (6 public, 33 private) are original work: none is archived and none is a fork.

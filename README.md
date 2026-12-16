@@ -16,6 +16,10 @@
 - [nuke-s-file-manager](https://github.com/nukam0s/nuke-s-file-manager) — Dual-pane, keyboard-first Total Commander-style file manager as a portable single-exe Electron app for Windows.
 - [zoo-balance](https://github.com/nukam0s/zoo-balance) — VS Code extension showing Zoo Code balance, usage analytics and cache savings in the status bar.
 
+**Apps & media**
+
+- [nuketv](https://github.com/nukam0s/nuketv) — Fork of Fredolx/open-tv (FredTV): cross-platform Tauri IPTV player adding drag-and-drop source reordering and per-source visibility toggles.
+
 **Profile**
 
 - [nukam0s](https://github.com/nukam0s/nukam0s) — Profile README repository indexing all owned projects; no source code.
@@ -47,7 +51,9 @@
 **Apps & web**
 
 - [agenda](https://github.com/nukam0s/agenda) — Offline Android personal diary/expense agenda in Kotlin: Room, Compose, reminders, PIN/biometric lock, CSV/PDF export and widget.
+- [bingo](https://github.com/nukam0s/bingo) — "Bingo RSEM": Python/Tkinter bingo app for care-home events — auto/manual draws, ball animation, number sounds, backup resume and PDF cards.
 - [carequest_web](https://github.com/nukam0s/carequest_web) — Single-file Flask dashboard over the CareQuest SQLite DB: user XP, portfolio value, market and jackpot statistics.
+- [free.nuke.pt](https://github.com/nukam0s/free.nuke.pt) — Self-hosted Docker/nginx "Public Utility Hub" at free.nuke.pt: TLS reverse proxy for SearXNG, PrivateBin, IT-Tools, CyberChef, LibreQR and PairDrop.
 - [lezirias](https://github.com/nukam0s/lezirias) — Next.js 16 + Prisma/SQLite website and admin CMS for the Residência Sénior Lezírias care home, with news, gallery and contacts.
 - [mural-vivo](https://github.com/nukam0s/mural-vivo) — "Mural Vivo" therapeutic interactive projection game for senior homes: botanical garden scene, operator panel and fullscreen projector window, offline (Vite/Tauri).
 - [nuke-irc-client](https://github.com/nukam0s/nuke-irc-client) — Windows IRC client in PySide6 with multi-server, ZNC playback, themes, channel monitor, DCC and offline translation.
@@ -61,6 +67,7 @@
 
 **Tools & scripts**
 
+- [ankira](https://github.com/nukam0s/ankira) — Selenium automation for the Ankira care-home portal: TOTP 2FA login and exports residents' records, activities, medication and occurrences to Excel.
 - [iptv-checker](https://github.com/nukam0s/iptv-checker) — Windows CLI + GUI tool validating Xtream Codes accounts and M3U stream availability.
 - [mapa-de-ferias](https://github.com/nukam0s/mapa-de-ferias) — Excel holiday-rotation maps: 2027 AOAAM template plus a preserved 2026 replica.
 - [ponto](https://github.com/nukam0s/ponto) — Console exporter that logs into the DIMEP Kairos timeclock portal and writes all employees' punches to one Excel sheet.
@@ -78,4 +85,4 @@
 
 ## Note
 
-Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 39 repositories (6 public, 33 private) are original work: none is archived and none is a fork.
+Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 43 repositories (7 public, 36 private) are covered: none is archived; `nuketv` is a fork of Fredolx/open-tv, the rest are original work.

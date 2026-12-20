@@ -19,6 +19,7 @@
 **Apps & media**
 
 - [nuketv](https://github.com/nukam0s/nuketv) — Fork of Fredolx/open-tv (FredTV): cross-platform Tauri IPTV player adding drag-and-drop source reordering and per-source visibility toggles.
+- [o-Meu-Saldo](https://github.com/nukam0s/o-Meu-Saldo) — Flutter personal-finance app with monthly cycles, category budgets, savings goal, pie charts, profiles and SQLite storage.
 
 **Profile**
 
@@ -57,7 +58,6 @@
 - [lezirias](https://github.com/nukam0s/lezirias) — Next.js 16 + Prisma/SQLite website and admin CMS for the Residência Sénior Lezírias care home, with news, gallery and contacts.
 - [mural-vivo](https://github.com/nukam0s/mural-vivo) — "Mural Vivo" therapeutic interactive projection game for senior homes: botanical garden scene, operator panel and fullscreen projector window, offline (Vite/Tauri).
 - [nuke-irc-client](https://github.com/nukam0s/nuke-irc-client) — Windows IRC client in PySide6 with multi-server, ZNC playback, themes, channel monitor, DCC and offline translation.
-- [o-Meu-Saldo](https://github.com/nukam0s/o-Meu-Saldo) — Flutter personal-finance app with monthly cycles, category budgets, savings goal, pie charts, profiles and SQLite storage.
 - [plataforma-denuncias](https://github.com/nukam0s/plataforma-denuncias) — Express/EJS site for anonymous elder-abuse reports, with hidden admin area, CSRF/rate-limit hardening and sql.js storage.
 - [Pollinations-local-private-app](https://github.com/nukam0s/Pollinations-local-private-app) — Single-file browser client for the Pollinations API: chat, image/video generation, gallery, model pricing and balance checks.
 - [RSEM-Escala](https://github.com/nukam0s/RSEM-Escala) — Flutter app showing the RSEM nursing shift roster from Google Sheets, with offline cache, shift reminders and quick notes.
@@ -85,4 +85,4 @@
 
 ## Note
 
-Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 43 repositories (7 public, 36 private) are covered: none is archived; `nuketv` is a fork of Fredolx/open-tv, the rest are original work.
+Repository counts and descriptions come from a deep source-level audit of each project — READMEs, manifests, entry points, database schemas, and route/command definitions — rather than from GitHub metadata alone. All 43 repositories (8 public, 35 private) are covered: none is archived; `nuketv` is a fork of Fredolx/open-tv, the rest are original work.

@@ -6,10 +6,18 @@
 <title>nuke — 44 apps, games, bots and handy tools</title>
 <meta name="description" content="All 44 projects by nuke — 8 public and 36 private — with search, theme filters and a visibility filter.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0605">
+<meta name="theme-color" content="#ff5a00">
 <meta property="og:type" content="website">
 <meta property="og:title" content="nuke — 44 apps, games, bots and handy tools">
 <meta property="og:description" content="Browse all 44 projects: 8 public and 36 private, with search and filters.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="nuke — 44 projects, 8 public and 36 private">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="nuke — 44 apps, games, bots and handy tools">
+<meta name="twitter:description" content="Browse all 44 projects: 8 public and 36 private, with search and filters.">
+<meta name="twitter:image" content="assets/og-image.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.5' cy='.45' r='.65'%3E%3Cstop offset='0' stop-color='%23ffe9a8'/%3E%3Cstop offset='.55' stop-color='%23ffb347'/%3E%3Cstop offset='1' stop-color='%23ff5a00'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230a0605'/%3E%3Ccircle cx='32' cy='32' r='28' fill='%23ff5a00' fill-opacity='.16'/%3E%3Cg transform='translate(32 32) scale(.22)' fill='url(%23g)'%3E%3Cpath d='M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z'/%3E%3Cpath d='M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z'/%3E%3Cpath d='M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z'/%3E%3Ccircle r='14'/%3E%3C/g%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <style>
@@ -1303,6 +1311,322 @@
   }
 
   /* ============================================================
+     9b. Nav state, toolbar controls, badges, easter eggs, fallback
+     ============================================================ */
+  .site-header.is-stuck {
+    box-shadow: 0 16px 36px -24px rgba(0, 0, 0, 0.95);
+  }
+  .site-nav a[aria-current="true"] {
+    color: #fff;
+    background: rgba(255, 122, 24, 0.18);
+    box-shadow: inset 0 -2px 0 rgba(255, 179, 71, 0.85);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hero-updated {
+    margin: 14px 0 0;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--text-muted);
+  }
+
+  .badge-new {
+    color: #1a0802;
+    background: linear-gradient(100deg, #ffe9a8 0%, #ffc247 100%);
+    border: 1px solid #ffe9a8;
+    box-shadow: 0 0 14px -3px rgba(255, 210, 63, 0.8);
+  }
+  .card-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .card-demo {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 224, 176, 0.55);
+    background: rgba(255, 122, 24, 0.16);
+    color: #fff3e2;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .card-demo:hover {
+    background: rgba(255, 122, 24, 0.3);
+    border-color: #ffe9a8;
+    color: #fff;
+  }
+
+  .toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .sort-box {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .sort-select {
+    min-height: 48px;
+    min-width: 190px;
+    padding: 10px 40px 10px 14px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 122, 24, 0.3);
+    background-color: rgba(16, 9, 6, 0.74);
+    background-image: linear-gradient(45deg, transparent 50%, #ffb347 50%), linear-gradient(135deg, #ffb347 50%, transparent 50%);
+    background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    color: #fff6ea;
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  }
+  .sort-select option { background-color: #1a0e08; color: #fff4e6; }
+  .sort-select:hover { border-color: rgba(255, 160, 72, 0.6); }
+  .sort-select:focus-visible { outline: 2px solid var(--amber-glow); outline-offset: 2px; }
+
+  .toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .tool-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 179, 71, 0.38);
+    background: rgba(255, 179, 71, 0.1);
+    color: #ffe4c2;
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  }
+  .tool-btn:hover {
+    background: rgba(255, 179, 71, 0.22);
+    border-color: rgba(255, 217, 160, 0.65);
+    color: #fff;
+  }
+  .tool-btn.is-copied {
+    background: rgba(120, 220, 140, 0.16);
+    border-color: rgba(150, 235, 170, 0.6);
+    color: #eafff0;
+  }
+  .tool-btn.is-failed {
+    background: rgba(255, 90, 0, 0.2);
+    border-color: rgba(255, 150, 90, 0.7);
+    color: #ffe0cc;
+  }
+  .toolbar-hint {
+    margin: 12px 0 0;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  kbd {
+    display: inline-block;
+    min-width: 22px;
+    padding: 1px 7px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 224, 176, 0.45);
+    border-bottom-width: 2px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff3e2;
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .card.is-surprise {
+    z-index: 3;
+    border-color: #ffe9a8;
+    box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.85), 0 0 46px -6px rgba(255, 150, 50, 0.75), 0 26px 60px -26px rgba(255, 90, 0, 0.5);
+    animation: surprisePulse 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes surprisePulse {
+    from { box-shadow: 0 0 0 2px rgba(255, 210, 63, 0.55), 0 0 26px -8px rgba(255, 150, 50, 0.5), 0 22px 50px -28px rgba(255, 90, 0, 0.4); }
+    to { box-shadow: 0 0 0 3px rgba(255, 236, 170, 0.95), 0 0 58px -4px rgba(255, 150, 50, 0.85), 0 26px 60px -24px rgba(255, 90, 0, 0.6); }
+  }
+
+  .critical-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 233, 168, 0.5) 0%, rgba(255, 122, 24, 0.34) 26%, rgba(255, 90, 0, 0.12) 48%, transparent 70%);
+    mix-blend-mode: screen;
+  }
+  body.is-critical .critical-overlay {
+    animation: criticalSweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) 1;
+  }
+  @keyframes criticalSweep {
+    0% { opacity: 0; transform: scale(0.86); filter: brightness(0.8); }
+    18% { opacity: 0.95; transform: scale(1); filter: brightness(1.35); }
+    55% { opacity: 0.5; transform: scale(1.04); }
+    100% { opacity: 0; transform: scale(1.12); filter: brightness(1); }
+  }
+  body.is-critical .hero-trefoil {
+    animation: criticalTrefoil 1.05s ease-out 1;
+  }
+  @keyframes criticalTrefoil {
+    0% { opacity: 0.1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    30% { opacity: 0.5; transform: translate(-50%, -50%) scale(1.08) rotate(14deg); }
+    100% { opacity: 0.1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  }
+  body.is-critical .hero-sweep {
+    animation: criticalBar 1.05s cubic-bezier(0.3, 0, 0.2, 1) 1;
+  }
+  @keyframes criticalBar {
+    0% { opacity: 0; transform: translateX(-260px); }
+    10% { opacity: 1; }
+    85% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(calc(100vw + 60px)); }
+  }
+
+  .meltdown-embers {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle, rgba(255, 210, 63, 0.9) 0 1.5px, transparent 2.2px),
+      radial-gradient(circle, rgba(255, 122, 24, 0.85) 0 2px, transparent 2.6px);
+    background-size: 130px 190px, 210px 260px;
+    background-position: 0 0, 40px 70px;
+    transition: opacity 0.5s ease;
+  }
+  body.meltdown .meltdown-embers {
+    opacity: 0.8;
+    animation: embersRise 13s linear infinite;
+  }
+  @keyframes embersRise {
+    from { background-position: 0 0, 40px 70px; }
+    to { background-position: 0 -190px, 40px -190px; }
+  }
+  body.meltdown .bg-scene { filter: saturate(1.4) brightness(1.2) contrast(1.05); }
+  body.meltdown .site-header {
+    background: rgba(40, 13, 5, 0.84);
+    border-bottom-color: rgba(255, 160, 72, 0.55);
+  }
+  body.meltdown .hero-trefoil { opacity: 0.22; color: var(--amber-glow); }
+  body.meltdown .hero-bar {
+    background: repeating-linear-gradient(135deg, #ffd23f 0 12px, #ff5a00 12px 24px);
+    opacity: 1;
+  }
+  body.meltdown .hero-title-glow { opacity: 0.85; }
+  body.meltdown .card { border-color: rgba(255, 160, 72, 0.42); }
+  body.meltdown .card:hover {
+    box-shadow: 0 26px 60px -22px rgba(255, 90, 0, 0.55), 0 18px 46px -30px rgba(0, 0, 0, 0.9);
+  }
+  body.meltdown .toolbar { border-color: rgba(255, 160, 72, 0.5); }
+  body.meltdown .badge-new { box-shadow: 0 0 18px 1px rgba(255, 210, 63, 0.9); }
+
+  .noscript-fallback {
+    margin: 0 0 26px;
+    padding: 20px 22px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 122, 24, 0.3);
+    background: rgba(24, 13, 8, 0.72);
+  }
+  .noscript-fallback .noscript-note { margin: 0 0 6px; }
+  .noscript-heading {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 22px 0 10px;
+    font-size: 1.05rem;
+    font-weight: 750;
+    color: #fff;
+  }
+  .noscript-count {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--amber-glow);
+  }
+  .noscript-list {
+    list-style: none;
+    margin: 0 0 8px;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 8px 14px;
+  }
+  .noscript-list li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 122, 24, 0.16);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #eed8c2;
+  }
+  .noscript-emoji { flex: none; }
+  .noscript-list a {
+    color: #ffe9a8;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .noscript-list a:hover { color: #fff; text-decoration: underline; }
+  .noscript-tag { color: var(--text-muted); font-size: 0.85rem; }
+  .noscript-private-note {
+    margin: 0 0 12px;
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+  }
+  .noscript-more {
+    margin: 16px 0 0;
+    font-size: 0.88rem;
+    color: #e5cdb5;
+  }
+
+  /* ============================================================
      10. Responsive
      ============================================================ */
   @media (max-width: 860px) {
@@ -1320,6 +1644,12 @@
     .toolbar-row { flex-direction: column; align-items: stretch; }
     .seg { justify-content: space-between; }
     .seg-btn { flex: 1 1 auto; justify-content: center; }
+    .toolbar-controls { flex-direction: column; align-items: stretch; }
+    .sort-box { width: 100%; }
+    .sort-select { width: 100%; min-width: 0; }
+    .toolbar-actions { justify-content: stretch; }
+    .toolbar-actions .tool-btn { flex: 1 1 160px; }
+    .toolbar-foot { align-items: flex-start; }
     .card { padding: 20px 18px 16px; }
     .card--featured { padding: 22px 20px 18px; }
     .note-banner { flex-direction: column; gap: 8px; }
@@ -1365,6 +1695,21 @@
     .card[data-enter="pending"] { opacity: 1; }
     html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     .btn:hover, .card:hover { transform: none; }
+    .card.is-surprise {
+      animation: none !important;
+      border-color: #ffe9a8;
+      box-shadow: 0 0 0 3px rgba(255, 236, 170, 0.95), 0 0 40px -6px rgba(255, 150, 50, 0.8), 0 26px 60px -24px rgba(255, 90, 0, 0.6);
+    }
+    body.is-critical .critical-overlay {
+      animation: none !important;
+      opacity: 0.55;
+      transform: none;
+      filter: none;
+      background: radial-gradient(circle at 50% 40%, rgba(255, 233, 168, 0.4) 0%, rgba(255, 122, 24, 0.26) 34%, transparent 68%);
+    }
+    body.is-critical .hero-trefoil { animation: none !important; opacity: 0.24; }
+    body.is-critical .hero-sweep { animation: none !important; opacity: 0; }
+    body.meltdown .meltdown-embers { animation: none !important; opacity: 0.55; }
   }
 </style>
 </head>
@@ -1377,7 +1722,9 @@
   <span class="bg-blob bg-blob-2"></span>
   <span class="bg-blob bg-blob-3"></span>
   <span class="bg-dots"></span>
+  <span class="meltdown-embers"></span>
 </div>
+<div class="critical-overlay" id="critical-overlay" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="header-inner">
@@ -1393,9 +1740,9 @@
       <span>nuke</span>
     </a>
     <nav class="site-nav" aria-label="Main">
-      <a href="#highlights">Highlights</a>
-      <a href="#featured">Featured</a>
-      <a href="#projects">Projects</a>
+      <a href="#highlights" data-spy="highlights">Highlights</a>
+      <a href="#featured" data-spy="featured">Featured</a>
+      <a href="#projects" data-spy="projects">Projects</a>
       <a class="nav-gh" href="https://github.com/nukam0s" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -1458,6 +1805,8 @@
         <a class="btn btn-primary" href="#projects">Explore the 44 projects <span aria-hidden="true">↓</span></a>
         <a class="btn btn-ghost" href="https://github.com/nukam0s" target="_blank" rel="noopener noreferrer">Visit my GitHub <span aria-hidden="true">↗</span></a>
       </div>
+
+      <p class="hero-updated hero-anim" style="--delay: 0.58s">Last updated: <time id="last-updated" datetime="2026-12-24">Dec 24, 2026</time></p>
     </div>
 
     <a class="scroll-hint hero-anim" style="--delay: 0.7s" href="#highlights" aria-label="Scroll down to the highlights">
@@ -1552,16 +1901,93 @@
           </div>
         </div>
 
+        <div class="toolbar-controls">
+          <div class="sort-box">
+            <label class="search-label" for="sort-select">Sort by</label>
+            <select class="sort-select" id="sort-select" name="sort">
+              <option value="public" selected>Public first</option>
+              <option value="az">A–Z</option>
+              <option value="cat">Category</option>
+            </select>
+          </div>
+          <div class="toolbar-actions">
+            <button type="button" class="tool-btn" id="surprise-btn"><span aria-hidden="true">🎲</span> Surprise me</button>
+            <button type="button" class="tool-btn" id="copy-link-btn"><span aria-hidden="true">🔗</span> <span id="copy-link-label">Copy link to this view</span></button>
+          </div>
+        </div>
+
         <div class="pills" id="category-pills" role="group" aria-label="Filter by theme"></div>
 
         <div class="toolbar-foot">
           <p class="result-count" id="result-count" role="status" aria-live="polite" aria-atomic="true">Showing all 44 projects</p>
           <button type="button" class="clear-all" id="clear-all" hidden>Clear all filters</button>
         </div>
+
+        <p class="toolbar-hint" id="shortcut-hint">Press <kbd>/</kbd> to search · <kbd>P</kbd> to switch visibility · <kbd>Esc</kbd> clears the search</p>
       </div>
 
       <noscript>
-        <p class="noscript-note">The search box and filters on this page need scripts enabled in your browser. You can still browse all 44 projects on <a href="https://github.com/nukam0s?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a>, or open the <a href="https://github.com/nukam0s/nukam0s" target="_blank" rel="noopener noreferrer">profile page</a>.</p>
+        <style>
+          .toolbar, .toolbar-hint, #featured, #project-grid, #empty-state, .site-nav a[data-spy="featured"] { display: none !important; }
+        </style>
+        <div class="noscript-fallback" id="noscript-fallback">
+          <p class="noscript-note">Search, filters and sorting on this page need scripts enabled in your browser. Here is the full list of all 44 projects, grouped by who can open them.</p>
+
+          <h3 class="noscript-heading">Public <span class="noscript-count">8 projects</span></h3>
+          <ul class="noscript-list" role="list">
+            <li><span class="noscript-emoji" aria-hidden="true">🌸</span><a href="https://github.com/nukam0s/Pollinations" rel="noopener noreferrer">Pollinations</a><span class="noscript-tag">AI chat and image magic for your chat bot</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🏅</span><a href="https://github.com/nukam0s/IdleGame-ranking" rel="noopener noreferrer">IdleGame-ranking</a><span class="noscript-tag">The public hall of fame for IdleGame players</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🍿</span><a href="https://github.com/nukam0s/nuketv" rel="noopener noreferrer">nuketv</a><span class="noscript-tag">A slick IPTV player for live TV, movies and series</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🛡️</span><a href="https://github.com/nukam0s/allinone" rel="noopener noreferrer">allinone</a><span class="noscript-tag">All-in-one chat-channel protection add-on for bot owners</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📁</span><a href="https://github.com/nukam0s/nuke-s-file-manager" rel="noopener noreferrer">nuke-s-file-manager</a><span class="noscript-tag">A fast, two-pane file manager for keyboard lovers</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📈</span><a href="https://github.com/nukam0s/zoo-balance" rel="noopener noreferrer">zoo-balance</a><span class="noscript-tag">Your Zoo Code balance and usage at a glance</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">👤</span><a href="https://github.com/nukam0s/nukam0s" rel="noopener noreferrer">nukam0s</a><span class="noscript-tag">A guided tour of every project in one profile</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">💰</span><a href="https://github.com/nukam0s/o-Meu-Saldo" rel="noopener noreferrer">o-Meu-Saldo</a><span class="noscript-tag">A friendly personal budget tracker with monthly cycles</span></li>
+          </ul>
+
+          <h3 class="noscript-heading">Private <span class="noscript-count">36 projects</span></h3>
+          <p class="noscript-private-note">Private projects are listed so you can see what I have been working on. Their links only open for the owner.</p>
+          <ul class="noscript-list" role="list">
+            <li><span class="noscript-emoji" aria-hidden="true">🤖</span><a href="https://github.com/nukam0s/aibot" rel="noopener noreferrer">aibot</a><span class="noscript-tag">A chat-room companion that joins conversations with AI</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">✨</span><a href="https://github.com/nukam0s/Pollinations-local-private-app" rel="noopener noreferrer">Pollinations-local-private-app</a><span class="noscript-tag">A private browser workbench for AI chat and media</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">👴</span><a href="https://github.com/nukam0s/velho" rel="noopener noreferrer">velho</a><span class="noscript-tag">A chat buddy that remembers people and tells stories</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🎱</span><a href="https://github.com/nukam0s/bingo" rel="noopener noreferrer">bingo</a><span class="noscript-tag">A lively bingo caller for care-home events</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🎲</span><a href="https://github.com/nukam0s/carequest" rel="noopener noreferrer">carequest</a><span class="noscript-tag">A caring community RPG with jobs, stocks and mini-games</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🎮</span><a href="https://github.com/nukam0s/idlegame" rel="noopener noreferrer">idlegame</a><span class="noscript-tag">An always-on idle role-playing game for chat rooms</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🎨</span><a href="https://github.com/nukam0s/mural-vivo" rel="noopener noreferrer">mural-vivo</a><span class="noscript-tag">A calming interactive garden projected for senior audiences</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🧠</span><a href="https://github.com/nukam0s/trivial" rel="noopener noreferrer">trivial</a><span class="noscript-tag">A cheerful quiz game designed for senior players</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📺</span><a href="https://github.com/nukam0s/iptv-checker" rel="noopener noreferrer">iptv-checker</a><span class="noscript-tag">Check whether TV playlists and streams really work</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🎬</span><a href="https://github.com/nukam0s/plexbot" rel="noopener noreferrer">plexbot</a><span class="noscript-tag">A community movie helper and release radar</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📽️</span><a href="https://github.com/nukam0s/seerr-discord-bot" rel="noopener noreferrer">seerr-discord-bot</a><span class="noscript-tag">Ask for movies and series without leaving Discord</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📔</span><a href="https://github.com/nukam0s/agenda" rel="noopener noreferrer">agenda</a><span class="noscript-tag">Your private pocket diary and spending log</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">👮</span><a href="https://github.com/nukam0s/bodyguard" rel="noopener noreferrer">bodyguard</a><span class="noscript-tag">A watchful moderator and helper for a chat channel</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">⚽</span><a href="https://github.com/nukam0s/espnbot" rel="noopener noreferrer">espnbot</a><span class="noscript-tag">Live football scores, bets and tables in your chat room</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📣</span><a href="https://github.com/nukam0s/futcom" rel="noopener noreferrer">futcom</a><span class="noscript-tag">Live match commentary that chat rooms vote to follow</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">⚖️</span><a href="https://github.com/nukam0s/gulag" rel="noopener noreferrer">gulag</a><span class="noscript-tag">A vote-driven chat-room moderator with playful gags</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🔑</span><a href="https://github.com/nukam0s/jupe" rel="noopener noreferrer">jupe</a><span class="noscript-tag">Keeps your favourite chat nicknames in friendly hands</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🚨</span><a href="https://github.com/nukam0s/la" rel="noopener noreferrer">la</a><span class="noscript-tag">A vigilant chat-room guard with smart helpers</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📰</span><a href="https://github.com/nukam0s/newsbot" rel="noopener noreferrer">newsbot</a><span class="noscript-tag">Fresh news headlines delivered straight into your chat room</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🧱</span><a href="https://github.com/nukam0s/pybot" rel="noopener noreferrer">pybot</a><span class="noscript-tag">A multilingual protection suite for chat channels</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🔗</span><a href="https://github.com/nukam0s/relaybot" rel="noopener noreferrer">relaybot</a><span class="noscript-tag">Bridges conversations between chat rooms and networks</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🩺</span><a href="https://github.com/nukam0s/rsem" rel="noopener noreferrer">rsem</a><span class="noscript-tag">A daily helper for a nursing team&#39;s shifts and notes</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">⚙️</span><a href="https://github.com/nukam0s/ankira" rel="noopener noreferrer">ankira</a><span class="noscript-tag">Automatically downloads care-home records into tidy spreadsheets</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">💬</span><a href="https://github.com/nukam0s/nuke-irc-client" rel="noopener noreferrer">nuke-irc-client</a><span class="noscript-tag">A customisable desktop chat client for power users</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🖥️</span><a href="https://github.com/nukam0s/vps-sentinel" rel="noopener noreferrer">vps-sentinel</a><span class="noscript-tag">A personal monitoring dashboard for your remote machines</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📊</span><a href="https://github.com/nukam0s/carequest_web" rel="noopener noreferrer">carequest_web</a><span class="noscript-tag">A live scoreboard for the CareQuest community</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🌐</span><a href="https://github.com/nukam0s/free.nuke.pt" rel="noopener noreferrer">free.nuke.pt</a><span class="noscript-tag">One handy hub for private everyday web tools</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🏡</span><a href="https://github.com/nukam0s/lezirias" rel="noopener noreferrer">lezirias</a><span class="noscript-tag">The warm online home of a senior care residence</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📢</span><a href="https://github.com/nukam0s/plataforma-denuncias" rel="noopener noreferrer">plataforma-denuncias</a><span class="noscript-tag">A safe, anonymous way to report elder mistreatment</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🛰️</span><a href="https://github.com/nukam0s/videosatellite" rel="noopener noreferrer">videosatellite</a><span class="noscript-tag">A complete business website for a telecom and security installer</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">📅</span><a href="https://github.com/nukam0s/mapa-de-ferias" rel="noopener noreferrer">mapa-de-ferias</a><span class="noscript-tag">A ready-to-use holiday planner for care-home teams</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">⏱️</span><a href="https://github.com/nukam0s/ponto" rel="noopener noreferrer">ponto</a><span class="noscript-tag">Turns staff timeclock records into one tidy spreadsheet</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🛁</span><a href="https://github.com/nukam0s/rsem-banhos-auto-equipas" rel="noopener noreferrer">rsem-banhos-auto-equipas</a><span class="noscript-tag">Automatically plans bath schedules for five care teams</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🗓️</span><a href="https://github.com/nukam0s/RSEM-Escala" rel="noopener noreferrer">RSEM-Escala</a><span class="noscript-tag">Your personal shift roster in your pocket</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🦴</span><a href="https://github.com/nukam0s/RSEM-Fisio" rel="noopener noreferrer">RSEM-Fisio</a><span class="noscript-tag">A calm clinic manager for a physiotherapy practice</span></li>
+            <li><span class="noscript-emoji" aria-hidden="true">🗺️</span><a href="https://github.com/nukam0s/rsem-mapa-de-inventario" rel="noopener noreferrer">rsem-mapa-de-inventario</a><span class="noscript-tag">A visual map of every room, resident and item</span></li>
+          </ul>
+
+          <p class="noscript-more">You can also browse everything on <a href="https://github.com/nukam0s?tab=repositories" rel="noopener noreferrer">GitHub</a>.</p>
+        </div>
       </noscript>
 
       <div class="project-grid" id="project-grid"></div>
@@ -1593,6 +2019,8 @@
   </div>
 </footer>
 
+<div class="sr-only" id="sr-status" role="status" aria-live="polite" aria-atomic="true"></div>
+
 <script>
 (function () {
   'use strict';
@@ -1600,7 +2028,7 @@
   /* ------------------------------------------------------------------
      Data (embedded straight from repos-data.json; no network requests)
      ------------------------------------------------------------------ */
-  var DATA = {"owner":"nukam0s","scanDate":"2026-12-24","totals":{"all":44,"public":8,"private":36},"repos":[{"name":"agenda","url":"https://github.com/nukam0s/agenda","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Everyday Apps","emoji":"📔","tagline":"Your private pocket diary and spending log","summary":"An offline diary and money notebook for Android that keeps daily notes and optional expenses in one private place. You can organize entries with categories and tags, set reminders, protect the app with a lock, and see how the month compares with the last one. It is made for anyone who wants a simple, private day-to-day record that works without an internet connection.","features":["Record daily notes and optional euro amounts in seconds","Group entries with categories, tags, colors and search","See monthly totals and compare with the previous month","Set reminders, lock the app and add a home-screen widget","Restore deleted entries from trash; export or back up data"],"image":"","tech":"Kotlin, Jetpack Compose, Room, WorkManager, Hilt (Android offline)"},{"name":"aibot","url":"https://github.com/nukam0s/aibot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"AI & Chat","emoji":"🤖","tagline":"A chat-room companion that joins conversations with AI","summary":"A chat-room bot that answers when people talk to it, remembers what was said in each community, and can chime in on its own when a conversation looks interesting. Admins can tune each channel's personality, reply rate, and behavior mode, while users can ask for help or ignore the bot. It is made for chat communities that want a friendly, context-aware AI helper.","features":["Answers mentions with replies that remember recent chat","Joins conversations on its own when topics seem interesting","Keeps separate memories and settings for each community","Lets admins set each channel's prompt, rate and behavior mode","Lets people ignore the bot, block users and check stats"],"image":"","tech":"Python · irc, OpenAI chat + embeddings, per-network JSON memory"},{"name":"allinone","url":"https://github.com/nukam0s/allinone","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🛡️","tagline":"All-in-one chat-channel protection add-on for bot owners","summary":"A ready-made protection add-on for classic chat-room bots that watches for flooding, repeated messages, bad words, excessive capitals, spam, and connections from known bad networks. Channel owners can set separate word lists and rules for each room, choose whether offenders are warned, kicked, or banned, and manage trusted helpers and permissions. It is made for moderators of busy chat rooms who want strong, configurable day-to-day protection.","features":["Stops flood, repeat, caps, spam and banned-word messages","Checks new visitors against known bad-network blocklists","Keeps separate settings and word lists per chat room","Gives each rule its own warning, kick or ban response","Supports helpers, aliases, backups and one-command updates"],"image":"","tech":"Eggdrop Tcl script · per-channel protection lists and flags"},{"name":"ankira","url":"https://github.com/nukam0s/ankira","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Tools & Utilities","emoji":"⚙️","tagline":"Automatically downloads care-home records into tidy spreadsheets","summary":"A hands-off helper that signs in to the Ankira care-home website, handles the two-step login code, and exports resident lists, activities, medication, and occurrence reports into tidy spreadsheet files. It can step through monthly views and validate the downloaded files before saving them for the team. It is made for care-home staff who need regular reports without clicking through the website by hand.","features":["Signs in automatically, including the two-step verification code","Exports resident lists, activities, medication and occurrences","Moves through months and grabs the latest reports","Checks downloaded files so wrong or empty exports are caught","Saves ready-to-use reports in a simple folder structure"],"image":"","tech":"Python · Selenium, TOTP 2FA, openpyxl, monthly navigation"},{"name":"bingo","url":"https://github.com/nukam0s/bingo","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🎱","tagline":"A lively bingo caller for care-home events","summary":"A bingo caller app that runs on a big screen or projector to keep care-home events fun and easy to follow. It can draw numbers automatically or on demand, animates the ball, plays sound effects, tracks recent numbers, and picks up again if the app closes. Organizers can also print bingo cards as a ready-to-use document, and a television version works with a simple remote.","features":["Draws numbers from 1 to 90 automatically or manually","Shows a bold ball animation and sounds for every number","Resumes a game automatically after the app is reopened","Generates printable bingo cards for the whole room","Offers a TV version controlled with a simple remote"],"image":"","tech":"Python/Tkinter, pygame, ReportLab · Android TV app in Kotlin/Compose"},{"name":"bodyguard","url":"https://github.com/nukam0s/bodyguard","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"👮","tagline":"A watchful moderator and helper for a chat channel","summary":"A chat-room moderator for a busy Portuguese community that watches who joins, remembers banned people, and keeps a record of nicknames and connections. It automatically mutes rule-breakers, rejoins rooms even after being blocked, offers lookup and AI chat helpers, and can create pictures on request. It is made for channel staff who want a dependable assistant watching the room day and night.","features":["Tracks who joins and logs nickname and connection history","Mutes or bans offenders and restores access automatically","Keeps trying to rejoin rooms even after a block","Answers questions with AI chat and makes simple images","Shares lookup results, summaries and exports on demand"],"image":"","tech":"Python · irc bot, JSON logs, AI chat + Stable Horde image APIs"},{"name":"carequest","url":"https://github.com/nukam0s/carequest","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🎲","tagline":"A caring community RPG with jobs, stocks and mini-games","summary":"A role-playing game for a care community, where members earn experience and coins by answering questions, completing daily missions, and playing together. Players can run a shop, trade shares in a playful stock market, try their luck at a casino, complete missions, take on raid bosses, and compete for places on the leaderboards. It is made for groups that want a friendly, always-on game with lots to explore.","features":["Answer daily questions to earn coins, experience and streaks","Play casino games, duels and challenge friends in mini-games","Buy items, collect trophies and complete personal missions","Trade shares, grow savings and join group events or raids","Climb leaderboards, unlock achievements and view public profiles"],"image":"","tech":"Python · discord.py, SQLite, OpenAI-generated questions, cogs for casino/game"},{"name":"carequest_web","url":"https://github.com/nukam0s/carequest_web","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"📊","tagline":"A live scoreboard for the CareQuest community","summary":"A browser dashboard that reads the CareQuest game database and shows how the whole community is doing at a glance. It highlights player counts, global coins, jackpot size, total experience, recent activity, and charts over time, with tabs for the stock market and each player's portfolio. It is made for game administrators and curious players who want a clear view of the community's progress.","features":["Shows total players, coins, jackpot and collective progress","Charts experience, coins and activity over recent days","Lists the stock market and each player's current holdings","Highlights recent winners and game participation numbers","Opens in any browser without extra viewer software"],"image":"","tech":"Python Flask single-file dashboard over CareQuest SQLite DB"},{"name":"espnbot","url":"https://github.com/nukam0s/espnbot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"⚽","tagline":"Live football scores, bets and tables in your chat room","summary":"A chat-room football companion that follows live matches and posts goals, line-ups, stats, tables, and match summaries in Portuguese or English. Members can place friendly predictions on games, see everyone's bets, climb a points leaderboard, and set topic updates with today's fixtures. It is made for football-loving chat communities that want live scores and a bit of friendly competition.","features":["Posts live goal alerts, score updates and match summaries","Answers with fixtures, results, tables, line-ups and player stats","Lets members predict results and tracks points and rankings","Updates the channel topic with current matches and scores","Supports bilingual replies and shared league aliases"],"image":"","tech":"Python · irc, SQLite bets DB, curl_cffi, ESPN endpoints, dynamic league caches"},{"name":"free.nuke.pt","url":"https://github.com/nukam0s/free.nuke.pt","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"🌐","tagline":"One handy hub for private everyday web tools","summary":"A friendly landing page and behind-the-scenes setup that puts several privacy-minded web tools under one address: private search, encrypted paste notes, a developer toolbox, a data-cleaning workbench, a QR-code maker, and easy file transfer between devices. Everything runs on a single private machine behind one secure address, and the page explains what each tool is for. It is made for people who want a simple, trustworthy toolbox without signing up for lots of services.","features":["Offers private web search without tracking profiles","Shares encrypted text notes that the machine cannot read","Bundles everyday developer converters and data-cleaning helpers","Creates QR codes and swaps files directly between devices","Presents all tools on one clean, secure landing page"],"image":"","tech":"Docker Compose + nginx TLS reverse proxy (SearXNG, PrivateBin, IT-Tools, PairDrop, LibreQR, CyberChef)"},{"name":"futcom","url":"https://github.com/nukam0s/futcom","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"📣","tagline":"Live match commentary that chat rooms vote to follow","summary":"A chat-room bot that follows football matches and writes live commentary in Portuguese or English, letting members vote on which game to follow and which teams or leagues to track. It can be asked in plain language to list matches, start or stop a commentary, switch language, or follow a team, and it can start automatically when a chosen side plays. It is made for football fans who want a shared radio-style experience in their chat room.","features":["Follows live matches and writes running commentary in chat","Lets members vote for the next game to cover","Understands plain-language requests to start, stop or switch","Tracks chosen teams and leagues and starts automatically","Speaks Portuguese or English and reminds about upcoming kick-offs"],"image":"","tech":"Python · irc, ESPN polling, OpenAI natural-language parser, JSON caches"},{"name":"gulag","url":"https://github.com/nukam0s/gulag","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"⚖️","tagline":"A vote-driven chat-room moderator with playful gags","summary":"A chat-room moderation bot for the #gulag community that lets trusted members vote to grant or remove speaking and moderator rights. It can mute rule-breakers with timed gags, remembers who has been active, restores speaking rights automatically for regulars, and provides quick commands for speaking, setting the topic, and managing access. It is made for communities that like their moderation decisions to be shared and a little theatrical.","features":["Starts timed votes to grant or remove speaking and moderator rights","Mutes rule-breakers with timed gags and bans","Tracks who is regularly active and restores speaking rights","Lets helpers speak as the bot, set the topic or run actions","Remembers gags, voters and activity lists after restarts"],"image":"","tech":"Python · raw IRC socket bot, JSON state files, X/Undernet auth"},{"name":"idlegame","url":"https://github.com/nukam0s/idlegame","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🎮","tagline":"An always-on idle role-playing game for chat rooms","summary":"A persistent role-playing game that runs across several chat networks, where players gain experience simply by staying in the channel and can dive deeper whenever they like. They can collect and forge gear, raise pets, duel other players, join raids, enter the arena, complete quests, and climb toward ascension. It is made for chat communities that enjoy slow-burn progression, friendly rivalry, and a shared web ranking.","features":["Earn experience automatically while hanging out in chat","Collect, forge and equip gear across five gear slots","Raise pet companions and feed items to make them stronger","Duel players, join raids, fight in the arena and finish quests","Recover accounts with a token and track progress on a web ranking"],"image":"","tech":"Python · pydle, aiosqlite, aiohttp, OpenAI narratives, web ranking generator"},{"name":"IdleGame-ranking","url":"https://github.com/nukam0s/IdleGame-ranking","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🏅","tagline":"The public hall of fame for IdleGame players","summary":"A public web page that celebrates the IdleGame chat-room role-playing community with rankings, statistics, and stories. Visitors can browse the top 100 players, filter by chat network, search for a name, compare power and experience, and explore sections for economy, pets, bosses, wars, records, and legends. It is made for players and curious newcomers who want to see who is thriving in the game.","features":["Browse the global top 100 and search for a player","Filter rankings by chat network with one click","Explore charts for items, pets, economy and network dominance","Read daily highlights like top climbers, boss killers and new players","Switch the whole page between Portuguese and English"],"image":"","tech":"Static HTML/CSS/JS page hosted on GitHub Pages"},{"name":"iptv-checker","url":"https://github.com/nukam0s/iptv-checker","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Media & Streaming","emoji":"📺","tagline":"Check whether TV playlists and streams really work","summary":"A Windows helper for testing TV playlists and streaming-account logins, with both a friendly window and a text-only mode. It checks each channel quickly without downloading video, reports which streams are available, lists failures and response times, and exports a clean playlist plus spreadsheets of the results. It is made for people who manage their own TV channel lists and want to weed out dead links fast.","features":["Tests streams from a playlist file, link or pasted list","Checks account login, expiry, active connections and limits","Imports a provider's channels into a clean playlist","Shows live progress, success rate and per-channel timings","Exports a cleaned playlist and failure reports as spreadsheets"],"image":"","tech":"Python · asyncio/aiohttp, customtkinter GUI, optional ffprobe validation"},{"name":"jupe","url":"https://github.com/nukam0s/jupe","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🔑","tagline":"Keeps your favourite chat nicknames in friendly hands","summary":"A chat-room bot that holds a prioritized list of precious nicknames and reclaims them when they become free, checking that the right people still control them. Trusted admins can ask it to release a nickname for a short window, and it retries politely in the background after disconnects or nickname conflicts. It is made for chat communities that want to keep their best names safe from name grabbers.","features":["Holds a ranked list of favourite nicknames and reclaims them","Checks nickname ownership before taking action","Retries automatically after conflicts, kicks or disconnects","Lets trusted admins briefly release a nickname on request","Reconnects on its own and keeps the channel in view"],"image":"","tech":"Python · irc bot, IPv6-first resolver, WHO ownership checks"},{"name":"la","url":"https://github.com/nukam0s/la","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🚨","tagline":"A vigilant chat-room guard with smart helpers","summary":"A chat-room protection bot that watches for floods, repeated messages, bad nicknames, banned words, and visitors from known bad networks, and reacts with warnings, kicks, or bans. It can switch into attack mode during kick waves, keeps a long-term record of offenders, offers timed gags, and lets helpers ask for AI-assisted responses. It is made for moderators who want strong protection with plenty of adjustable rules.","features":["Blocks floods, repeats, bad words, bad nicknames and attacks","Checks visitors against bad-network lists and tracks repeat offenders","Switches to attack mode when kick or ban waves hit","Offers timed gags, protected users and a full channel ban list","Provides AI-assisted replies and easy command shortcuts for helpers"],"image":"","tech":"Python · irc, OpenAI regex/replies, persistent JSON kick DB, autovoice"},{"name":"lezirias","url":"https://github.com/nukam0s/lezirias","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"🏡","tagline":"The warm online home of a senior care residence","summary":"A complete website for the Residência Sénior Lezírias care home, with a welcoming front page, story, team profiles, photo gallery, news pages, contact form, and an interactive garden of friendly animal mascots. A private admin area lets staff update all texts, photos, news, team members, mascots, and messages without touching code. It is made for the residence's team to share daily life with families and the wider community.","features":["Introduces the home with story, values, team and contact details","Publishes news articles and a categorized photo gallery","Lets visitors play with an animated garden of six mascots","Collects contact messages for staff to review and manage","Gives staff a secure dashboard to edit content, photos and team"],"image":"","tech":"Next.js 16 + TypeScript, Prisma/SQLite, NextAuth, Tailwind"},{"name":"mapa-de-ferias","url":"https://github.com/nukam0s/mapa-de-ferias","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"📅","tagline":"A ready-to-use holiday planner for care-home teams","summary":"A carefully built spreadsheet workbook that helps a care home plan staff holidays across departments for the whole year. Colleagues mark vacation days and bridge days with simple codes, while the workbook tracks totals, flags teams with too many absences, lists public holidays, and shows coverage limits per department. It includes a fresh model for 2027 and a faithful copy of the 2026 map, ready for managers to adapt.","features":["Helps staff mark vacation days and bridge days by department","Counts days taken and remaining for each colleague automatically","Warns when a team has too many people off on the same day","Looks up any colleague's vacation dates with a ready message","Includes a fresh 2027 planner plus a preserved 2026 map"],"image":"","tech":"Python + openpyxl generated .xlsx (Google Sheets compatible)"},{"name":"mural-vivo","url":"https://github.com/nukam0s/mural-vivo","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🎨","tagline":"A calming interactive garden projected for senior audiences","summary":"A gentle interactive game designed for projection in senior residences, where residents tap or swipe cheerful scenes such as balloons, a koi pond, an orchard, butterflies, autumn leaves, and musical notes. An operator panel prepares sessions, configures waves of objects, adjusts settings, tracks scores and rankings, and can run a mirrored screen without needing the internet. It is made for activity leaders and caregivers who want a shared, sensory activity that sparks movement and conversation.","features":["Offers six animated scenes: balloons, koi, orchard, butterflies, autumn and music","Responds to touches and movement with playful visual and sound effects","Lets a helper set up sessions, waves and session options in advance","Keeps a friendly leaderboard and celebrates achievements on screen","Works fully offline and can mirror the projected view"],"image":"","tech":"React + PixiJS + Tauri v2, SQLite (sql.js/plugin-sql), Vite, Zustand"},{"name":"newsbot","url":"https://github.com/nukam0s/newsbot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"📰","tagline":"Fresh news headlines delivered straight into your chat room","summary":"A chat-room news bot that gathers recent headlines from news feeds and shares them in one or more channels, either on a schedule or whenever someone asks. Each channel can have its own topics, language, country, posting interval, and words to exclude, and links are shortened automatically. It is made for chat communities that enjoy talking about current affairs without leaving the conversation.","features":["Posts fresh headlines automatically at chosen intervals","Answers on-demand requests with a topic and optional exclusions","Filters each channel with its own topics, language and country","Avoids repeating stories already shared in the channel","Lets admins change topics, filters and timing directly from chat"],"image":"","tech":"Python · asyncio, irc, aiohttp, feedparser, TinyURL shortening"},{"name":"nukam0s","url":"https://github.com/nukam0s/nukam0s","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"👤","tagline":"A guided tour of every project in one profile","summary":"A profile page that lists every project owned by nukam0s in one tidy place, grouped by theme and linked to its own page. It gives short plain-language descriptions for apps, games, bots, websites, and tools, and finishes with a quick note about counts and interests. It is made for visitors who want to understand the whole collection at a glance.","features":["Lists every project with a short plain-language summary","Groups projects by theme such as bots, apps and media","Links directly to each project's own page","Includes a simple overview of the author's interests","Notes totals, visibility and fork status for the collection"],"image":"","tech":"GitHub profile README (Markdown)"},{"name":"nuke-irc-client","url":"https://github.com/nukam0s/nuke-irc-client","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Tools & Utilities","emoji":"💬","tagline":"A customisable desktop chat client for power users","summary":"A desktop chat app for Windows that connects to several chat networks at once, supports always-on relays, and keeps conversations organised with tabs, themes, name colouring, highlights, and sound alerts. Extra tools include a channel monitor for tracking keywords, a dock that collects links shared in chat, direct file transfers, and built-in offline translation. It is made for people who spend a lot of time in classic chat rooms and want a tailored, keyboard-friendly experience.","features":["Connects to multiple chat networks and servers at once","Keeps history synced through an always-on relay connection","Tracks keywords with highlights, sounds and a channel monitor","Supports direct file transfers and offline text translation","Customises themes, fonts, nick colours, aliases and backups"],"image":"","tech":"Python + PySide6, SQLite logs, deep-translator/argostranslate, DCC"},{"name":"nuke-s-file-manager","url":"https://github.com/nukam0s/nuke-s-file-manager","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Tools & Utilities","emoji":"📁","tagline":"A fast, two-pane file manager for keyboard lovers","summary":"A portable file manager for Windows inspired by classic two-pane tools, built for speed with tabs, history, quick filtering, drag and drop, and a keyboard-first workflow. Beyond copying and moving, it searches inside files, previews content, handles ZIP and TAR archives as folders, checks checksums, renames in bulk, compares and syncs folders, and connects to remote directories. It is made for anyone who moves and organises lots of files and wants a powerful companion that opens without installation.","features":["Works in two panes with tabs, history and quick filters","Copies, moves, renames and deletes with pause and resume","Searches file names and contents and previews selected files","Opens ZIP and TAR archives as folders and supports checksums","Connects to remote file locations and keeps favourite folders handy"],"image":"","tech":"Electron + React + TypeScript + Node (portable Windows exe)"},{"name":"nuketv","url":"https://github.com/nukam0s/nuketv","visibility":"public","isFork":true,"forkOf":"Fredolx/open-tv","archived":false,"category":"Media & Streaming","emoji":"🍿","tagline":"A slick IPTV player for live TV, movies and series","summary":"A cross-platform player for internet television that lets you bring your own playlists or streaming subscriptions into one tidy library. You can watch live channels, movies, and series, browse programme guides, record shows, save favourites, download videos, and share custom channel collections with friends. This version also adds drag-and-drop source ordering and visibility switches, plus a dark new theme and better Windows playback setup. It is made for people who want a fast, remote-friendly way to enjoy their own TV and video sources.","features":["Imports TV playlists and streaming subscriptions into one library","Watches live TV, movies and series with a programme guide","Records live shows and downloads videos for later","Re-orders and hides sources with drag-and-drop switches","Favourites channels, searches instantly and streams to other devices"],"image":"https://raw.githubusercontent.com/nukam0s/nuketv/main/screenshots/demo1.png","tech":"Tauri v2 + Angular + Rust + SQLite; mpv/ffmpeg/yt-dlp, fork of Fredolx/open-tv"},{"name":"o-Meu-Saldo","url":"https://github.com/nukam0s/o-Meu-Saldo","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Money & Finance","emoji":"💰","tagline":"A friendly personal budget tracker with monthly cycles","summary":"A personal-finance app for Android, iOS, and the web that helps you record income and expenses, plan monthly budgets by category, and watch your savings grow. It supports custom monthly cycles aligned with payday, fixed recurring bills, a separate savings jar, a privacy mode that hides amounts, automatic category suggestions, and backup/restore. It is made for anyone who wants a clear, colourful picture of where their money goes without linking a bank account.","features":["Records income and expenses and shows charts by category","Sets monthly budgets and coloured progress bars per category","Tracks a savings jar and recurring fixed bills","Hides all amounts quickly with a privacy mode","Backs up and restores everything and switches between Portuguese and English"],"image":"https://raw.githubusercontent.com/nukam0s/o-Meu-Saldo/main/assets/icon.png","tech":"Flutter + Dart, sqflite, pie_chart, shared_preferences, flutter_localizations"},{"name":"plataforma-denuncias","url":"https://github.com/nukam0s/plataforma-denuncias","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"📢","tagline":"A safe, anonymous way to report elder mistreatment","summary":"A discreet website where people can report suspected mistreatment, violence, or neglect of older adults without revealing their identity. Reports go to a hidden staff area protected by a login, with filters and status tracking, plus layered safeguards against spam and automated abuse. It is made for an elder-care organization that wants a trustworthy, low-friction reporting channel for the public.","features":["Accepts anonymous reports through a clear, simple form","Explains what happens next on a dedicated confirmation page","Keeps reports in a camouflaged, password-protected staff area","Lets staff filter, search and update the status of each report","Protects the site with spam limits and layered security checks"],"image":"","tech":"Node.js 20, Express 4, EJS, sql.js SQLite, helmet, CSRF, express-rate-limit"},{"name":"plexbot","url":"https://github.com/nukam0s/plexbot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Media & Streaming","emoji":"🎬","tagline":"A community movie helper and release radar","summary":"A Discord bot for film and TV fans that looks up titles, shares details about movies and series, and announces when wanted releases are coming out. It also tracks who has paid their share for a shared media subscription using a connected spreadsheet, sends friendly reminders, and lets admins refresh the list. It is made for friend groups and communities that share a media library and want a helpful, organised companion.","features":["Looks up films and series with details and dates","Sends release alerts for wanted movies and TV episodes","Tracks subscription payments in a shared spreadsheet","Lists today's and tomorrow's releases on demand or automatically","Lets members manage reminders and switch languages"],"image":"","tech":"Python · discord.py, TMDB, Radarr/Sonarr APIs, Google Sheets, i18n"},{"name":"Pollinations","url":"https://github.com/nukam0s/Pollinations","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"AI & Chat","emoji":"🌸","tagline":"AI chat and image magic for your chat bot","summary":"An add-on for chat-room bots that lets anyone generate AI text replies or pictures from a simple prompt, using recent channel conversation as context. It can answer when triggered by chosen words, lists available text and image models, retries with backup models when busy, and shortens generated image links. It is made for chat communities that want creative image generation and a helpful AI voice right inside their room.","features":["Generates AI text replies using recent chat as context","Creates images from text prompts with size and style options","Auto-responds to trigger words with adjustable probability","Lists available text and image models on demand","Retries busy requests with backup models and shortens links"],"image":"","tech":"Python · Limnoria plugin, aiohttp, gen.pollinations.ai, per-channel config"},{"name":"Pollinations-local-private-app","url":"https://github.com/nukam0s/Pollinations-local-private-app","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"AI & Chat","emoji":"✨","tagline":"A private browser workbench for AI chat and media","summary":"A single browser page that turns an online AI service into a full personal studio for chat, pictures, text-plus-image work, and video. Conversations are saved in the browser with memory, attachments, favourites, rename, export, and import, while extra panels show model choices, estimated request cost, account balance, and usage details. It is made for people who want a richer, private AI interface without installing an app.","features":["Chats with AI in saved conversations that remember context","Generates images and videos, including text-plus-image prompts","Handles vision questions about uploaded or linked pictures","Shows available models, estimated cost, balance and usage","Imports, exports and organises conversations with favourites"],"image":"","tech":"Single-file HTML/CSS/JS browser client for Pollinations API (chat, image, video, vision)"},{"name":"ponto","url":"https://github.com/nukam0s/ponto","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"⏱️","tagline":"Turns staff timeclock records into one tidy spreadsheet","summary":"A small helper that signs in to the staff timeclock website, lets you choose a payroll period, and collects every employee's clock-in and clock-out punches into a single spreadsheet. It skips colleagues with no records in that period, combines multiple punches per day neatly, and prints clear progress while it works. It is made for payroll or administrative staff who need an easy, repeatable export of staff attendance.","features":["Signs in and lets you pick the payroll period to export","Collects all employees' clock-in and clock-out times","Combines multiple punches per day into readable cells","Skips employees with no records and reports them clearly","Writes one clean, sorted spreadsheet ready for payroll"],"image":"","tech":"Python · requests, HTML parsing, openpyxl, DIMEP Kairos portal"},{"name":"pybot","url":"https://github.com/nukam0s/pybot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🧱","tagline":"A multilingual protection suite for chat channels","summary":"A configurable chat-room protection bot that watches new arrivals and messages for floods, bad words, repeated text, and known bad-network addresses, then applies temporary bans, kicks, or other chosen actions. Admins can set separate rules and word lists for each room, manage trusted users and special permissions, and switch the bot's language and command prefix. It is made for channel owners who want thorough, flexible moderation with clear messages in several languages.","features":["Applies flood, bad-word, repeat and bad-network protections","Uses temporary bans, kicks and other actions chosen per rule","Sets different protections and word lists for each room","Manages trusted users, flags, aliases and command access","Speaks several languages and supports custom command letters"],"image":"","tech":"Python · irc, JSON state, multilingual lang packs, PID lock"},{"name":"relaybot","url":"https://github.com/nukam0s/relaybot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🔗","tagline":"Bridges conversations between chat rooms and networks","summary":"A chat-room bridge that forwards messages between chosen channels, even across different chat networks, so separate communities can talk in one shared conversation. It includes helpers for admins to tag, mute, kick, ban, ignore, and filter bad words, and it watches for floods and duplicate loops so the bridge stays healthy. It is made for communities that want to connect their rooms without asking everyone to move.","features":["Relays messages between channels and across chat networks","Lets admins tag, mute, kick, ban or ignore people on the bridge","Blocks bad words and filters floods or duplicate loops","Keeps separate settings, roles and user lists per network","Reconnects and rejoins rooms automatically when connections drop"],"image":"","tech":"Python · asyncio, irc, JSON config, rotating logs, user registry"},{"name":"rsem","url":"https://github.com/nukam0s/rsem","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Bots & Assistants","emoji":"🩺","tagline":"A daily helper for a nursing team's shifts and notes","summary":"A Discord bot built for a nursing team that answers shift questions, manages shift-swap requests with simple emoji reactions, collects internal maintenance and laundry requests, and sends reminders. Staff can log resident clinical notes such as fluid intake, baths, vital signs, medication, and occurrences, ask resident and team questions, and get an AI-assisted handover summary. It is made for care teams who want one friendly place to coordinate day-to-day operations.","features":["Shows who is on duty, upcoming shifts and team assignments","Organises shift swaps with reaction-based approval and checks","Collects reminders, maintenance requests, notes and handover posts","Records resident clinical logs and answers questions about them","Provides AI-assisted summaries, natural-language help and surveys"],"image":"","tech":"Python · discord.py, gspread/Google Sheets, OpenAI, Selenium/Ankira, JSON stores"},{"name":"rsem-banhos-auto-equipas","url":"https://github.com/nukam0s/rsem-banhos-auto-equipas","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"🛁","tagline":"Automatically plans bath schedules for five care teams","summary":"A spreadsheet-based planner that reads each team's shift roster and writes a fair daily bath plan directly into the care home's shared sheet. It respects how many baths each morning or afternoon shift can cover, prioritises residents who have waited longest, limits how often each person is bathed, and updates automatically whenever shifts or completed baths change. It is made for care-home coordinators who want a fair, hands-off routine for five teams.","features":["Reads the shift roster and fills the bath plan automatically","Prioritises residents who have waited the longest since their last bath","Respects morning and afternoon shift capacity and weekly limits","Updates the plan instantly when shifts or completed baths change","Offers simple menu controls for rules, recalculation and checks"],"image":"","tech":"Google Apps Script on Google Sheets; onEdit/onOpen triggers, rules dialog"},{"name":"RSEM-Escala","url":"https://github.com/nukam0s/RSEM-Escala","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"🗓️","tagline":"Your personal shift roster in your pocket","summary":"A mobile app for the Residência Sénior Egas Moniz nursing team that shows the latest shift schedule pulled from the official spreadsheet, with an offline copy for when the internet is unavailable. Staff can pick their name to see upcoming shifts, who is working right now, a monthly calendar, swap suggestions, personal notes, statistics, and reminders before each shift. It is made for team members who want to check their work schedule quickly and never miss a turn.","features":["Shows your shifts and who is working right now","Highlights upcoming shifts with a countdown and calendar view","Sends reminders 24, 12 or 6 hours before each shift","Suggests possible shift swaps and stores private notes","Works offline, keeps past rosters and supports a view-only mode"],"image":"","tech":"Flutter + Dart, Google Sheets sync, local cache, notifications, themes"},{"name":"RSEM-Fisio","url":"https://github.com/nukam0s/RSEM-Fisio","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"🦴","tagline":"A calm clinic manager for a physiotherapy practice","summary":"A local web app for managing the physiotherapy clinic of a senior residence, covering appointments, patients, treatment sessions, price lists, and invoicing. Staff can see a calendar, record clinical notes and sessions, generate invoices as ready-to-print documents, and track what has been billed, with separate access for administrators and physiotherapists. It runs on the clinic's own computer and works without an internet connection, making it practical for a small practice.","features":["Schedules appointments and shows them in a calendar","Keeps patient records, session notes and treatment history","Maintains a price list and tracks completed sessions","Creates per-patient invoices as ready-to-print documents","Separates admin and physiotherapist access and supports backups"],"image":"","tech":"Python Flask, SQLite, FullCalendar, Bootstrap, PDF invoices, portable runtime"},{"name":"rsem-mapa-de-inventario","url":"https://github.com/nukam0s/rsem-mapa-de-inventario","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Health & Work","emoji":"🗺️","tagline":"A visual map of every room, resident and item","summary":"A visual management app for a senior residence that shows both floors, every room, who lives there, and which items are kept in each room. Staff can move residents, add or remove items, request authorization from colleagues for categories they do not manage, follow approval decisions, track laundry photos, and review a full history. Everything is permission-based by staff profile, installs like an app on a phone, and can be exported to a spreadsheet.","features":["Shows an interactive map of rooms, residents and stored items","Lets staff log and search inventory by room, resident or category","Routes restricted additions through an approval workflow","Records changes, removals, laundry photos and an archive","Manages per-profile permissions and exports inventory to a spreadsheet"],"image":"","tech":"Python Flask, SQLAlchemy/SQLite, PWA service worker, openpyxl export"},{"name":"seerr-discord-bot","url":"https://github.com/nukam0s/seerr-discord-bot","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Media & Streaming","emoji":"📽️","tagline":"Ask for movies and series without leaving Discord","summary":"A Discord bot that connects to a Seerr movie-and-TV request service so members can search for a film or series and send a request using simple slash commands. It shows rich details, lets users choose seasons, tracks request status, displays remaining quotas, links Discord accounts to service accounts, and sends a direct message when a request becomes available. It speaks both English and Portuguese and is made for friend groups or communities sharing a media library.","features":["Searches films and series and sends requests straight from chat","Shows posters, summaries, seasons and live request status","Displays each member's remaining request quotas","Links Discord accounts to sharing-service accounts","Sends a private message when a requested title is ready to watch"],"image":"","tech":"Python · discord.py 2, Seerr API, user linker, Docker/systemd"},{"name":"trivial","url":"https://github.com/nukam0s/trivial","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Games & Fun","emoji":"🧠","tagline":"A cheerful quiz game designed for senior players","summary":"A full-screen multiple-choice quiz game in Portuguese made for senior audiences, with big buttons, friendly pictures, spoken questions, and musical cues. One or more players take turns choosing a category and answering questions about Portuguese culture, history, music, and health; collecting a cheese from every theme wins the match. It includes special questions for a guest player, saves progress automatically, and can resume an unfinished game later.","features":["Presents large, easy-to-read questions with four answer choices","Reads questions aloud and plays gentle category sounds","Covers culture, history, music and health themes","Awards cheese pieces and declares a winner when all themes are collected","Saves progress automatically so a game can be resumed later"],"image":"","tech":"Python/Tkinter, gTTS/playsound, JSON question banks (120 + 40 special), PyInstaller build"},{"name":"velho","url":"https://github.com/nukam0s/velho","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"AI & Chat","emoji":"👴","tagline":"A chat buddy that remembers people and tells stories","summary":"A Discord companion with an elderly, storytelling personality that answers members in a relaxed, human-like way, using remembered facts and relationships to make conversations feel personal. It learns from channel chats, summarises what happened while you were away, highlights memorable interactions, and can change its status or be tuned by admins. It is made for communities that want a warm, familiar character who brings people together.","features":["Replies in a friendly, slow-paced character voice","Remembers personal facts and relationships across conversations","Summarises channel history and notable past moments","Ignores or forgets users when asked by staff","Adjusts its activity level and reacts naturally in chat"],"image":"","tech":"Python · discord.py, SQLite, Pollinations API, fact/relationship extraction"},{"name":"videosatellite","url":"https://github.com/nukam0s/videosatellite","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Web & Communities","emoji":"🛰️","tagline":"A complete business website for a telecom and security installer","summary":"A full public website and behind-the-scenes content manager for Vídeo Satélite, a Sesimbra company installing telecommunications and security systems. Visitors can browse services, read news, request a quote step by step, try a solar-panel savings simulator, ask partners for proposals, and send messages through a contact form. Staff get a protective admin area to manage pages, news, images, messages, search visibility settings, and site appearance, along with simple traffic statistics and protected accounts.","features":["Presents services, partners, news and company information","Guides visitors through a multi-step quote request","Includes a solar-panel savings and payback simulator","Collects contact messages and partner proposal requests","Lets staff manage pages, news, gallery, messages and site settings"],"image":"","tech":"PHP 8 (no framework), SQLite/PDO, PHPMailer, Tailwind local build, TOTP MFA"},{"name":"vps-sentinel","url":"https://github.com/nukam0s/vps-sentinel","visibility":"private","isFork":false,"forkOf":"","archived":false,"category":"Tools & Utilities","emoji":"🖥️","tagline":"A personal monitoring dashboard for your remote machines","summary":"A portable Windows dashboard that keeps an eye on your remote machines without installing anything on them, collecting processor, memory, disk, network, and process information over a secure connection. It checks whether services and websites respond, watches for suspicious logins, open ports and unusual activity, stores connection secrets in an encrypted vault, and alerts you through desktop notifications and a chat channel. It is made for owners of remote machines and small teams who want a simple, self-contained monitoring station.","features":["Watches processor, memory, disk, network and processes on remote machines","Runs ping and service health checks on a schedule","Flags security events like logins, open ports and unusual activity","Keeps access details in a locked, encrypted vault","Sends desktop and chat alerts, backs up folders and exports reports"],"image":"","tech":"Python · FastAPI, asyncssh, ping engine, SQLite vault, Windows portable UI"},{"name":"zoo-balance","url":"https://github.com/nukam0s/zoo-balance","visibility":"public","isFork":false,"forkOf":"","archived":false,"category":"Tools & Utilities","emoji":"📈","tagline":"Your Zoo Code balance and usage at a glance","summary":"An editor add-on that keeps your Zoo Code balance visible in the status bar and opens a detailed summary when clicked. It shows spending and requests over recent days, a breakdown by mode, reuse savings, and refreshes automatically on a schedule. It is made for Zoo Code users who want to keep an eye on usage without opening a separate dashboard.","features":["Shows your current balance directly in the editor status bar","Summarises spending, requests and daily usage at a glance","Breaks down activity by mode and highlights reuse savings","Refreshes automatically at a chosen interval","Stores login details securely and lets you sign out or change them"],"image":"","tech":"TypeScript VS Code extension, SecretStorage sessions, cookie-based API client"}]};
+  var DATA = {"owner":"nukam0s","scanDate":"2026-12-24","totals":{"all":44,"public":8,"private":36},"repos":[{"name":"agenda","url":"https://github.com/nukam0s/agenda","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Everyday Apps","emoji":"📔","tagline":"Your private pocket diary and spending log","summary":"An offline diary and money notebook for Android that keeps daily notes and optional expenses in one private place. You can organize entries with categories and tags, set reminders, protect the app with a lock, and see how the month compares with the last one. It is made for anyone who wants a simple, private day-to-day record that works without an internet connection.","features":["Record daily notes and optional euro amounts in seconds","Group entries with categories, tags, colors and search","See monthly totals and compare with the previous month","Set reminders, lock the app and add a home-screen widget","Restore deleted entries from trash; export or back up data"],"image":"","tech":"Kotlin, Jetpack Compose, Room, WorkManager, Hilt (Android offline)"},{"name":"aibot","url":"https://github.com/nukam0s/aibot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"AI & Chat","emoji":"🤖","tagline":"A chat-room companion that joins conversations with AI","summary":"A chat-room bot that answers when people talk to it, remembers what was said in each community, and can chime in on its own when a conversation looks interesting. Admins can tune each channel's personality, reply rate, and behavior mode, while users can ask for help or ignore the bot. It is made for chat communities that want a friendly, context-aware AI helper.","features":["Answers mentions with replies that remember recent chat","Joins conversations on its own when topics seem interesting","Keeps separate memories and settings for each community","Lets admins set each channel's prompt, rate and behavior mode","Lets people ignore the bot, block users and check stats"],"image":"","tech":"Python · irc, OpenAI chat + embeddings, per-network JSON memory"},{"name":"allinone","url":"https://github.com/nukam0s/allinone","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🛡️","tagline":"All-in-one chat-channel protection add-on for bot owners","summary":"A ready-made protection add-on for classic chat-room bots that watches for flooding, repeated messages, bad words, excessive capitals, spam, and connections from known bad networks. Channel owners can set separate word lists and rules for each room, choose whether offenders are warned, kicked, or banned, and manage trusted helpers and permissions. It is made for moderators of busy chat rooms who want strong, configurable day-to-day protection.","features":["Stops flood, repeat, caps, spam and banned-word messages","Checks new visitors against known bad-network blocklists","Keeps separate settings and word lists per chat room","Gives each rule its own warning, kick or ban response","Supports helpers, aliases, backups and one-command updates"],"image":"","tech":"Eggdrop Tcl script · per-channel protection lists and flags"},{"name":"ankira","url":"https://github.com/nukam0s/ankira","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Tools & Utilities","emoji":"⚙️","tagline":"Automatically downloads care-home records into tidy spreadsheets","summary":"A hands-off helper that signs in to the Ankira care-home website, handles the two-step login code, and exports resident lists, activities, medication, and occurrence reports into tidy spreadsheet files. It can step through monthly views and validate the downloaded files before saving them for the team. It is made for care-home staff who need regular reports without clicking through the website by hand.","features":["Signs in automatically, including the two-step verification code","Exports resident lists, activities, medication and occurrences","Moves through months and grabs the latest reports","Checks downloaded files so wrong or empty exports are caught","Saves ready-to-use reports in a simple folder structure"],"image":"","tech":"Python · Selenium, TOTP 2FA, openpyxl, monthly navigation"},{"name":"bingo","url":"https://github.com/nukam0s/bingo","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Games & Fun","emoji":"🎱","tagline":"A lively bingo caller for care-home events","summary":"A bingo caller app that runs on a big screen or projector to keep care-home events fun and easy to follow. It can draw numbers automatically or on demand, animates the ball, plays sound effects, tracks recent numbers, and picks up again if the app closes. Organizers can also print bingo cards as a ready-to-use document, and a television version works with a simple remote.","features":["Draws numbers from 1 to 90 automatically or manually","Shows a bold ball animation and sounds for every number","Resumes a game automatically after the app is reopened","Generates printable bingo cards for the whole room","Offers a TV version controlled with a simple remote"],"image":"","tech":"Python/Tkinter, pygame, ReportLab · Android TV app in Kotlin/Compose"},{"name":"bodyguard","url":"https://github.com/nukam0s/bodyguard","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"👮","tagline":"A watchful moderator and helper for a chat channel","summary":"A chat-room moderator for a busy Portuguese community that watches who joins, remembers banned people, and keeps a record of nicknames and connections. It automatically mutes rule-breakers, rejoins rooms even after being blocked, offers lookup and AI chat helpers, and can create pictures on request. It is made for channel staff who want a dependable assistant watching the room day and night.","features":["Tracks who joins and logs nickname and connection history","Mutes or bans offenders and restores access automatically","Keeps trying to rejoin rooms even after a block","Answers questions with AI chat and makes simple images","Shares lookup results, summaries and exports on demand"],"image":"","tech":"Python · irc bot, JSON logs, AI chat + Stable Horde image APIs"},{"name":"carequest","url":"https://github.com/nukam0s/carequest","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Games & Fun","emoji":"🎲","tagline":"A caring community RPG with jobs, stocks and mini-games","summary":"A role-playing game for a care community, where members earn experience and coins by answering questions, completing daily missions, and playing together. Players can run a shop, trade shares in a playful stock market, try their luck at a casino, complete missions, take on raid bosses, and compete for places on the leaderboards. It is made for groups that want a friendly, always-on game with lots to explore.","features":["Answer daily questions to earn coins, experience and streaks","Play casino games, duels and challenge friends in mini-games","Buy items, collect trophies and complete personal missions","Trade shares, grow savings and join group events or raids","Climb leaderboards, unlock achievements and view public profiles"],"image":"","tech":"Python · discord.py, SQLite, OpenAI-generated questions, cogs for casino/game"},{"name":"carequest_web","url":"https://github.com/nukam0s/carequest_web","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"📊","tagline":"A live scoreboard for the CareQuest community","summary":"A browser dashboard that reads the CareQuest game database and shows how the whole community is doing at a glance. It highlights player counts, global coins, jackpot size, total experience, recent activity, and charts over time, with tabs for the stock market and each player's portfolio. It is made for game administrators and curious players who want a clear view of the community's progress.","features":["Shows total players, coins, jackpot and collective progress","Charts experience, coins and activity over recent days","Lists the stock market and each player's current holdings","Highlights recent winners and game participation numbers","Opens in any browser without extra viewer software"],"image":"","tech":"Python Flask single-file dashboard over CareQuest SQLite DB"},{"name":"espnbot","url":"https://github.com/nukam0s/espnbot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"⚽","tagline":"Live football scores, bets and tables in your chat room","summary":"A chat-room football companion that follows live matches and posts goals, line-ups, stats, tables, and match summaries in Portuguese or English. Members can place friendly predictions on games, see everyone's bets, climb a points leaderboard, and set topic updates with today's fixtures. It is made for football-loving chat communities that want live scores and a bit of friendly competition.","features":["Posts live goal alerts, score updates and match summaries","Answers with fixtures, results, tables, line-ups and player stats","Lets members predict results and tracks points and rankings","Updates the channel topic with current matches and scores","Supports bilingual replies and shared league aliases"],"image":"","tech":"Python · irc, SQLite bets DB, curl_cffi, ESPN endpoints, dynamic league caches"},{"name":"free.nuke.pt","url":"https://github.com/nukam0s/free.nuke.pt","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"🌐","tagline":"One handy hub for private everyday web tools","summary":"A friendly landing page and behind-the-scenes setup that puts several privacy-minded web tools under one address: private search, encrypted paste notes, a developer toolbox, a data-cleaning workbench, a QR-code maker, and easy file transfer between devices. Everything runs on a single private machine behind one secure address, and the page explains what each tool is for. It is made for people who want a simple, trustworthy toolbox without signing up for lots of services.","features":["Offers private web search without tracking profiles","Shares encrypted text notes that the machine cannot read","Bundles everyday developer converters and data-cleaning helpers","Creates QR codes and swaps files directly between devices","Presents all tools on one clean, secure landing page"],"image":"","tech":"Docker Compose + nginx TLS reverse proxy (SearXNG, PrivateBin, IT-Tools, PairDrop, LibreQR, CyberChef)"},{"name":"futcom","url":"https://github.com/nukam0s/futcom","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"📣","tagline":"Live match commentary that chat rooms vote to follow","summary":"A chat-room bot that follows football matches and writes live commentary in Portuguese or English, letting members vote on which game to follow and which teams or leagues to track. It can be asked in plain language to list matches, start or stop a commentary, switch language, or follow a team, and it can start automatically when a chosen side plays. It is made for football fans who want a shared radio-style experience in their chat room.","features":["Follows live matches and writes running commentary in chat","Lets members vote for the next game to cover","Understands plain-language requests to start, stop or switch","Tracks chosen teams and leagues and starts automatically","Speaks Portuguese or English and reminds about upcoming kick-offs"],"image":"","tech":"Python · irc, ESPN polling, OpenAI natural-language parser, JSON caches"},{"name":"gulag","url":"https://github.com/nukam0s/gulag","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"⚖️","tagline":"A vote-driven chat-room moderator with playful gags","summary":"A chat-room moderation bot for the #gulag community that lets trusted members vote to grant or remove speaking and moderator rights. It can mute rule-breakers with timed gags, remembers who has been active, restores speaking rights automatically for regulars, and provides quick commands for speaking, setting the topic, and managing access. It is made for communities that like their moderation decisions to be shared and a little theatrical.","features":["Starts timed votes to grant or remove speaking and moderator rights","Mutes rule-breakers with timed gags and bans","Tracks who is regularly active and restores speaking rights","Lets helpers speak as the bot, set the topic or run actions","Remembers gags, voters and activity lists after restarts"],"image":"","tech":"Python · raw IRC socket bot, JSON state files, X/Undernet auth"},{"name":"idlegame","url":"https://github.com/nukam0s/idlegame","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Games & Fun","emoji":"🎮","tagline":"An always-on idle role-playing game for chat rooms","summary":"A persistent role-playing game that runs across several chat networks, where players gain experience simply by staying in the channel and can dive deeper whenever they like. They can collect and forge gear, raise pets, duel other players, join raids, enter the arena, complete quests, and climb toward ascension. It is made for chat communities that enjoy slow-burn progression, friendly rivalry, and a shared web ranking.","features":["Earn experience automatically while hanging out in chat","Collect, forge and equip gear across five gear slots","Raise pet companions and feed items to make them stronger","Duel players, join raids, fight in the arena and finish quests","Recover accounts with a token and track progress on a web ranking"],"image":"","tech":"Python · pydle, aiosqlite, aiohttp, OpenAI narratives, web ranking generator"},{"name":"IdleGame-ranking","url":"https://github.com/nukam0s/IdleGame-ranking","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Games & Fun","emoji":"🏅","tagline":"The public hall of fame for IdleGame players","summary":"A public web page that celebrates the IdleGame chat-room role-playing community with rankings, statistics, and stories. Visitors can browse the top 100 players, filter by chat network, search for a name, compare power and experience, and explore sections for economy, pets, bosses, wars, records, and legends. It is made for players and curious newcomers who want to see who is thriving in the game.","features":["Browse the global top 100 and search for a player","Filter rankings by chat network with one click","Explore charts for items, pets, economy and network dominance","Read daily highlights like top climbers, boss killers and new players","Switch the whole page between Portuguese and English"],"image":"","tech":"Static HTML/CSS/JS page hosted on GitHub Pages"},{"name":"iptv-checker","url":"https://github.com/nukam0s/iptv-checker","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Media & Streaming","emoji":"📺","tagline":"Check whether TV playlists and streams really work","summary":"A Windows helper for testing TV playlists and streaming-account logins, with both a friendly window and a text-only mode. It checks each channel quickly without downloading video, reports which streams are available, lists failures and response times, and exports a clean playlist plus spreadsheets of the results. It is made for people who manage their own TV channel lists and want to weed out dead links fast.","features":["Tests streams from a playlist file, link or pasted list","Checks account login, expiry, active connections and limits","Imports a provider's channels into a clean playlist","Shows live progress, success rate and per-channel timings","Exports a cleaned playlist and failure reports as spreadsheets"],"image":"","tech":"Python · asyncio/aiohttp, customtkinter GUI, optional ffprobe validation"},{"name":"jupe","url":"https://github.com/nukam0s/jupe","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🔑","tagline":"Keeps your favourite chat nicknames in friendly hands","summary":"A chat-room bot that holds a prioritized list of precious nicknames and reclaims them when they become free, checking that the right people still control them. Trusted admins can ask it to release a nickname for a short window, and it retries politely in the background after disconnects or nickname conflicts. It is made for chat communities that want to keep their best names safe from name grabbers.","features":["Holds a ranked list of favourite nicknames and reclaims them","Checks nickname ownership before taking action","Retries automatically after conflicts, kicks or disconnects","Lets trusted admins briefly release a nickname on request","Reconnects on its own and keeps the channel in view"],"image":"","tech":"Python · irc bot, IPv6-first resolver, WHO ownership checks"},{"name":"la","url":"https://github.com/nukam0s/la","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🚨","tagline":"A vigilant chat-room guard with smart helpers","summary":"A chat-room protection bot that watches for floods, repeated messages, bad nicknames, banned words, and visitors from known bad networks, and reacts with warnings, kicks, or bans. It can switch into attack mode during kick waves, keeps a long-term record of offenders, offers timed gags, and lets helpers ask for AI-assisted responses. It is made for moderators who want strong protection with plenty of adjustable rules.","features":["Blocks floods, repeats, bad words, bad nicknames and attacks","Checks visitors against bad-network lists and tracks repeat offenders","Switches to attack mode when kick or ban waves hit","Offers timed gags, protected users and a full channel ban list","Provides AI-assisted replies and easy command shortcuts for helpers"],"image":"","tech":"Python · irc, OpenAI regex/replies, persistent JSON kick DB, autovoice"},{"name":"lezirias","url":"https://github.com/nukam0s/lezirias","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"🏡","tagline":"The warm online home of a senior care residence","summary":"A complete website for the Residência Sénior Lezírias care home, with a welcoming front page, story, team profiles, photo gallery, news pages, contact form, and an interactive garden of friendly animal mascots. A private admin area lets staff update all texts, photos, news, team members, mascots, and messages without touching code. It is made for the residence's team to share daily life with families and the wider community.","features":["Introduces the home with story, values, team and contact details","Publishes news articles and a categorized photo gallery","Lets visitors play with an animated garden of six mascots","Collects contact messages for staff to review and manage","Gives staff a secure dashboard to edit content, photos and team"],"image":"","tech":"Next.js 16 + TypeScript, Prisma/SQLite, NextAuth, Tailwind"},{"name":"mapa-de-ferias","url":"https://github.com/nukam0s/mapa-de-ferias","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"📅","tagline":"A ready-to-use holiday planner for care-home teams","summary":"A carefully built spreadsheet workbook that helps a care home plan staff holidays across departments for the whole year. Colleagues mark vacation days and bridge days with simple codes, while the workbook tracks totals, flags teams with too many absences, lists public holidays, and shows coverage limits per department. It includes a fresh model for 2027 and a faithful copy of the 2026 map, ready for managers to adapt.","features":["Helps staff mark vacation days and bridge days by department","Counts days taken and remaining for each colleague automatically","Warns when a team has too many people off on the same day","Looks up any colleague's vacation dates with a ready message","Includes a fresh 2027 planner plus a preserved 2026 map"],"image":"","tech":"Python + openpyxl generated .xlsx (Google Sheets compatible)"},{"name":"mural-vivo","url":"https://github.com/nukam0s/mural-vivo","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Games & Fun","emoji":"🎨","tagline":"A calming interactive garden projected for senior audiences","summary":"A gentle interactive game designed for projection in senior residences, where residents tap or swipe cheerful scenes such as balloons, a koi pond, an orchard, butterflies, autumn leaves, and musical notes. An operator panel prepares sessions, configures waves of objects, adjusts settings, tracks scores and rankings, and can run a mirrored screen without needing the internet. It is made for activity leaders and caregivers who want a shared, sensory activity that sparks movement and conversation.","features":["Offers six animated scenes: balloons, koi, orchard, butterflies, autumn and music","Responds to touches and movement with playful visual and sound effects","Lets a helper set up sessions, waves and session options in advance","Keeps a friendly leaderboard and celebrates achievements on screen","Works fully offline and can mirror the projected view"],"image":"","tech":"React + PixiJS + Tauri v2, SQLite (sql.js/plugin-sql), Vite, Zustand"},{"name":"newsbot","url":"https://github.com/nukam0s/newsbot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"📰","tagline":"Fresh news headlines delivered straight into your chat room","summary":"A chat-room news bot that gathers recent headlines from news feeds and shares them in one or more channels, either on a schedule or whenever someone asks. Each channel can have its own topics, language, country, posting interval, and words to exclude, and links are shortened automatically. It is made for chat communities that enjoy talking about current affairs without leaving the conversation.","features":["Posts fresh headlines automatically at chosen intervals","Answers on-demand requests with a topic and optional exclusions","Filters each channel with its own topics, language and country","Avoids repeating stories already shared in the channel","Lets admins change topics, filters and timing directly from chat"],"image":"","tech":"Python · asyncio, irc, aiohttp, feedparser, TinyURL shortening"},{"name":"nukam0s","url":"https://github.com/nukam0s/nukam0s","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"👤","tagline":"A guided tour of every project in one profile","summary":"A profile page that lists every project owned by nukam0s in one tidy place, grouped by theme and linked to its own page. It gives short plain-language descriptions for apps, games, bots, websites, and tools, and finishes with a quick note about counts and interests. It is made for visitors who want to understand the whole collection at a glance.","features":["Lists every project with a short plain-language summary","Groups projects by theme such as bots, apps and media","Links directly to each project's own page","Includes a simple overview of the author's interests","Notes totals, visibility and fork status for the collection"],"image":"","tech":"GitHub profile README (Markdown)"},{"name":"nuke-irc-client","url":"https://github.com/nukam0s/nuke-irc-client","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Tools & Utilities","emoji":"💬","tagline":"A customisable desktop chat client for power users","summary":"A desktop chat app for Windows that connects to several chat networks at once, supports always-on relays, and keeps conversations organised with tabs, themes, name colouring, highlights, and sound alerts. Extra tools include a channel monitor for tracking keywords, a dock that collects links shared in chat, direct file transfers, and built-in offline translation. It is made for people who spend a lot of time in classic chat rooms and want a tailored, keyboard-friendly experience.","features":["Connects to multiple chat networks and servers at once","Keeps history synced through an always-on relay connection","Tracks keywords with highlights, sounds and a channel monitor","Supports direct file transfers and offline text translation","Customises themes, fonts, nick colours, aliases and backups"],"image":"","tech":"Python + PySide6, SQLite logs, deep-translator/argostranslate, DCC"},{"name":"nuke-s-file-manager","url":"https://github.com/nukam0s/nuke-s-file-manager","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Tools & Utilities","emoji":"📁","tagline":"A fast, two-pane file manager for keyboard lovers","summary":"A portable file manager for Windows inspired by classic two-pane tools, built for speed with tabs, history, quick filtering, drag and drop, and a keyboard-first workflow. Beyond copying and moving, it searches inside files, previews content, handles ZIP and TAR archives as folders, checks checksums, renames in bulk, compares and syncs folders, and connects to remote directories. It is made for anyone who moves and organises lots of files and wants a powerful companion that opens without installation.","features":["Works in two panes with tabs, history and quick filters","Copies, moves, renames and deletes with pause and resume","Searches file names and contents and previews selected files","Opens ZIP and TAR archives as folders and supports checksums","Connects to remote file locations and keeps favourite folders handy"],"image":"","tech":"Electron + React + TypeScript + Node (portable Windows exe)"},{"name":"nuketv","url":"https://github.com/nukam0s/nuketv","demoUrl":"","visibility":"public","isFork":true,"forkOf":"Fredolx/open-tv","archived":false,"isNew":false,"category":"Media & Streaming","emoji":"🍿","tagline":"A slick IPTV player for live TV, movies and series","summary":"A cross-platform player for internet television that lets you bring your own playlists or streaming subscriptions into one tidy library. You can watch live channels, movies, and series, browse programme guides, record shows, save favourites, download videos, and share custom channel collections with friends. This version also adds drag-and-drop source ordering and visibility switches, plus a dark new theme and better Windows playback setup. It is made for people who want a fast, remote-friendly way to enjoy their own TV and video sources.","features":["Imports TV playlists and streaming subscriptions into one library","Watches live TV, movies and series with a programme guide","Records live shows and downloads videos for later","Re-orders and hides sources with drag-and-drop switches","Favourites channels, searches instantly and streams to other devices"],"image":"","tech":"Tauri v2 + Angular + Rust + SQLite; mpv/ffmpeg/yt-dlp, fork of Fredolx/open-tv"},{"name":"o-Meu-Saldo","url":"https://github.com/nukam0s/o-Meu-Saldo","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Money & Finance","emoji":"💰","tagline":"A friendly personal budget tracker with monthly cycles","summary":"A personal-finance app for Android, iOS, and the web that helps you record income and expenses, plan monthly budgets by category, and watch your savings grow. It supports custom monthly cycles aligned with payday, fixed recurring bills, a separate savings jar, a privacy mode that hides amounts, automatic category suggestions, and backup/restore. It is made for anyone who wants a clear, colourful picture of where their money goes without linking a bank account.","features":["Records income and expenses and shows charts by category","Sets monthly budgets and coloured progress bars per category","Tracks a savings jar and recurring fixed bills","Hides all amounts quickly with a privacy mode","Backs up and restores everything and switches between Portuguese and English"],"image":"","tech":"Flutter + Dart, sqflite, pie_chart, shared_preferences, flutter_localizations"},{"name":"plataforma-denuncias","url":"https://github.com/nukam0s/plataforma-denuncias","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"📢","tagline":"A safe, anonymous way to report elder mistreatment","summary":"A discreet website where people can report suspected mistreatment, violence, or neglect of older adults without revealing their identity. Reports go to a hidden staff area protected by a login, with filters and status tracking, plus layered safeguards against spam and automated abuse. It is made for an elder-care organization that wants a trustworthy, low-friction reporting channel for the public.","features":["Accepts anonymous reports through a clear, simple form","Explains what happens next on a dedicated confirmation page","Keeps reports in a camouflaged, password-protected staff area","Lets staff filter, search and update the status of each report","Protects the site with spam limits and layered security checks"],"image":"","tech":"Node.js 20, Express 4, EJS, sql.js SQLite, helmet, CSRF, express-rate-limit"},{"name":"plexbot","url":"https://github.com/nukam0s/plexbot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Media & Streaming","emoji":"🎬","tagline":"A community movie helper and release radar","summary":"A Discord bot for film and TV fans that looks up titles, shares details about movies and series, and announces when wanted releases are coming out. It also tracks who has paid their share for a shared media subscription using a connected spreadsheet, sends friendly reminders, and lets admins refresh the list. It is made for friend groups and communities that share a media library and want a helpful, organised companion.","features":["Looks up films and series with details and dates","Sends release alerts for wanted movies and TV episodes","Tracks subscription payments in a shared spreadsheet","Lists today's and tomorrow's releases on demand or automatically","Lets members manage reminders and switch languages"],"image":"","tech":"Python · discord.py, TMDB, Radarr/Sonarr APIs, Google Sheets, i18n"},{"name":"Pollinations","url":"https://github.com/nukam0s/Pollinations","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"AI & Chat","emoji":"🌸","tagline":"AI chat and image magic for your chat bot","summary":"An add-on for chat-room bots that lets anyone generate AI text replies or pictures from a simple prompt, using recent channel conversation as context. It can answer when triggered by chosen words, lists available text and image models, retries with backup models when busy, and shortens generated image links. It is made for chat communities that want creative image generation and a helpful AI voice right inside their room.","features":["Generates AI text replies using recent chat as context","Creates images from text prompts with size and style options","Auto-responds to trigger words with adjustable probability","Lists available text and image models on demand","Retries busy requests with backup models and shortens links"],"image":"","tech":"Python · Limnoria plugin, aiohttp, gen.pollinations.ai, per-channel config"},{"name":"Pollinations-local-private-app","url":"https://github.com/nukam0s/Pollinations-local-private-app","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"AI & Chat","emoji":"✨","tagline":"A private browser workbench for AI chat and media","summary":"A single browser page that turns an online AI service into a full personal studio for chat, pictures, text-plus-image work, and video. Conversations are saved in the browser with memory, attachments, favourites, rename, export, and import, while extra panels show model choices, estimated request cost, account balance, and usage details. It is made for people who want a richer, private AI interface without installing an app.","features":["Chats with AI in saved conversations that remember context","Generates images and videos, including text-plus-image prompts","Handles vision questions about uploaded or linked pictures","Shows available models, estimated cost, balance and usage","Imports, exports and organises conversations with favourites"],"image":"","tech":"Single-file HTML/CSS/JS browser client for Pollinations API (chat, image, video, vision)"},{"name":"ponto","url":"https://github.com/nukam0s/ponto","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"⏱️","tagline":"Turns staff timeclock records into one tidy spreadsheet","summary":"A small helper that signs in to the staff timeclock website, lets you choose a payroll period, and collects every employee's clock-in and clock-out punches into a single spreadsheet. It skips colleagues with no records in that period, combines multiple punches per day neatly, and prints clear progress while it works. It is made for payroll or administrative staff who need an easy, repeatable export of staff attendance.","features":["Signs in and lets you pick the payroll period to export","Collects all employees' clock-in and clock-out times","Combines multiple punches per day into readable cells","Skips employees with no records and reports them clearly","Writes one clean, sorted spreadsheet ready for payroll"],"image":"","tech":"Python · requests, HTML parsing, openpyxl, DIMEP Kairos portal"},{"name":"pybot","url":"https://github.com/nukam0s/pybot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🧱","tagline":"A multilingual protection suite for chat channels","summary":"A configurable chat-room protection bot that watches new arrivals and messages for floods, bad words, repeated text, and known bad-network addresses, then applies temporary bans, kicks, or other chosen actions. Admins can set separate rules and word lists for each room, manage trusted users and special permissions, and switch the bot's language and command prefix. It is made for channel owners who want thorough, flexible moderation with clear messages in several languages.","features":["Applies flood, bad-word, repeat and bad-network protections","Uses temporary bans, kicks and other actions chosen per rule","Sets different protections and word lists for each room","Manages trusted users, flags, aliases and command access","Speaks several languages and supports custom command letters"],"image":"","tech":"Python · irc, JSON state, multilingual lang packs, PID lock"},{"name":"relaybot","url":"https://github.com/nukam0s/relaybot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🔗","tagline":"Bridges conversations between chat rooms and networks","summary":"A chat-room bridge that forwards messages between chosen channels, even across different chat networks, so separate communities can talk in one shared conversation. It includes helpers for admins to tag, mute, kick, ban, ignore, and filter bad words, and it watches for floods and duplicate loops so the bridge stays healthy. It is made for communities that want to connect their rooms without asking everyone to move.","features":["Relays messages between channels and across chat networks","Lets admins tag, mute, kick, ban or ignore people on the bridge","Blocks bad words and filters floods or duplicate loops","Keeps separate settings, roles and user lists per network","Reconnects and rejoins rooms automatically when connections drop"],"image":"","tech":"Python · asyncio, irc, JSON config, rotating logs, user registry"},{"name":"rsem","url":"https://github.com/nukam0s/rsem","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Bots & Assistants","emoji":"🩺","tagline":"A daily helper for a nursing team's shifts and notes","summary":"A Discord bot built for a nursing team that answers shift questions, manages shift-swap requests with simple emoji reactions, collects internal maintenance and laundry requests, and sends reminders. Staff can log resident clinical notes such as fluid intake, baths, vital signs, medication, and occurrences, ask resident and team questions, and get an AI-assisted handover summary. It is made for care teams who want one friendly place to coordinate day-to-day operations.","features":["Shows who is on duty, upcoming shifts and team assignments","Organises shift swaps with reaction-based approval and checks","Collects reminders, maintenance requests, notes and handover posts","Records resident clinical logs and answers questions about them","Provides AI-assisted summaries, natural-language help and surveys"],"image":"","tech":"Python · discord.py, gspread/Google Sheets, OpenAI, Selenium/Ankira, JSON stores"},{"name":"rsem-banhos-auto-equipas","url":"https://github.com/nukam0s/rsem-banhos-auto-equipas","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"🛁","tagline":"Automatically plans bath schedules for five care teams","summary":"A spreadsheet-based planner that reads each team's shift roster and writes a fair daily bath plan directly into the care home's shared sheet. It respects how many baths each morning or afternoon shift can cover, prioritises residents who have waited longest, limits how often each person is bathed, and updates automatically whenever shifts or completed baths change. It is made for care-home coordinators who want a fair, hands-off routine for five teams.","features":["Reads the shift roster and fills the bath plan automatically","Prioritises residents who have waited the longest since their last bath","Respects morning and afternoon shift capacity and weekly limits","Updates the plan instantly when shifts or completed baths change","Offers simple menu controls for rules, recalculation and checks"],"image":"","tech":"Google Apps Script on Google Sheets; onEdit/onOpen triggers, rules dialog"},{"name":"RSEM-Escala","url":"https://github.com/nukam0s/RSEM-Escala","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"🗓️","tagline":"Your personal shift roster in your pocket","summary":"A mobile app for the Residência Sénior Egas Moniz nursing team that shows the latest shift schedule pulled from the official spreadsheet, with an offline copy for when the internet is unavailable. Staff can pick their name to see upcoming shifts, who is working right now, a monthly calendar, swap suggestions, personal notes, statistics, and reminders before each shift. It is made for team members who want to check their work schedule quickly and never miss a turn.","features":["Shows your shifts and who is working right now","Highlights upcoming shifts with a countdown and calendar view","Sends reminders 24, 12 or 6 hours before each shift","Suggests possible shift swaps and stores private notes","Works offline, keeps past rosters and supports a view-only mode"],"image":"","tech":"Flutter + Dart, Google Sheets sync, local cache, notifications, themes"},{"name":"RSEM-Fisio","url":"https://github.com/nukam0s/RSEM-Fisio","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"🦴","tagline":"A calm clinic manager for a physiotherapy practice","summary":"A local web app for managing the physiotherapy clinic of a senior residence, covering appointments, patients, treatment sessions, price lists, and invoicing. Staff can see a calendar, record clinical notes and sessions, generate invoices as ready-to-print documents, and track what has been billed, with separate access for administrators and physiotherapists. It runs on the clinic's own computer and works without an internet connection, making it practical for a small practice.","features":["Schedules appointments and shows them in a calendar","Keeps patient records, session notes and treatment history","Maintains a price list and tracks completed sessions","Creates per-patient invoices as ready-to-print documents","Separates admin and physiotherapist access and supports backups"],"image":"","tech":"Python Flask, SQLite, FullCalendar, Bootstrap, PDF invoices, portable runtime"},{"name":"rsem-mapa-de-inventario","url":"https://github.com/nukam0s/rsem-mapa-de-inventario","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Health & Work","emoji":"🗺️","tagline":"A visual map of every room, resident and item","summary":"A visual management app for a senior residence that shows both floors, every room, who lives there, and which items are kept in each room. Staff can move residents, add or remove items, request authorization from colleagues for categories they do not manage, follow approval decisions, track laundry photos, and review a full history. Everything is permission-based by staff profile, installs like an app on a phone, and can be exported to a spreadsheet.","features":["Shows an interactive map of rooms, residents and stored items","Lets staff log and search inventory by room, resident or category","Routes restricted additions through an approval workflow","Records changes, removals, laundry photos and an archive","Manages per-profile permissions and exports inventory to a spreadsheet"],"image":"","tech":"Python Flask, SQLAlchemy/SQLite, PWA service worker, openpyxl export"},{"name":"seerr-discord-bot","url":"https://github.com/nukam0s/seerr-discord-bot","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Media & Streaming","emoji":"📽️","tagline":"Ask for movies and series without leaving Discord","summary":"A Discord bot that connects to a Seerr movie-and-TV request service so members can search for a film or series and send a request using simple slash commands. It shows rich details, lets users choose seasons, tracks request status, displays remaining quotas, links Discord accounts to service accounts, and sends a direct message when a request becomes available. It speaks both English and Portuguese and is made for friend groups or communities sharing a media library.","features":["Searches films and series and sends requests straight from chat","Shows posters, summaries, seasons and live request status","Displays each member's remaining request quotas","Links Discord accounts to sharing-service accounts","Sends a private message when a requested title is ready to watch"],"image":"","tech":"Python · discord.py 2, Seerr API, user linker, Docker/systemd"},{"name":"trivial","url":"https://github.com/nukam0s/trivial","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":true,"category":"Games & Fun","emoji":"🧠","tagline":"A cheerful quiz game designed for senior players","summary":"A full-screen multiple-choice quiz game in Portuguese made for senior audiences, with big buttons, friendly pictures, spoken questions, and musical cues. One or more players take turns choosing a category and answering questions about Portuguese culture, history, music, and health; collecting a cheese from every theme wins the match. It includes special questions for a guest player, saves progress automatically, and can resume an unfinished game later.","features":["Presents large, easy-to-read questions with four answer choices","Reads questions aloud and plays gentle category sounds","Covers culture, history, music and health themes","Awards cheese pieces and declares a winner when all themes are collected","Saves progress automatically so a game can be resumed later"],"image":"","tech":"Python/Tkinter, gTTS/playsound, JSON question banks (120 + 40 special), PyInstaller build"},{"name":"velho","url":"https://github.com/nukam0s/velho","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"AI & Chat","emoji":"👴","tagline":"A chat buddy that remembers people and tells stories","summary":"A Discord companion with an elderly, storytelling personality that answers members in a relaxed, human-like way, using remembered facts and relationships to make conversations feel personal. It learns from channel chats, summarises what happened while you were away, highlights memorable interactions, and can change its status or be tuned by admins. It is made for communities that want a warm, familiar character who brings people together.","features":["Replies in a friendly, slow-paced character voice","Remembers personal facts and relationships across conversations","Summarises channel history and notable past moments","Ignores or forgets users when asked by staff","Adjusts its activity level and reacts naturally in chat"],"image":"","tech":"Python · discord.py, SQLite, Pollinations API, fact/relationship extraction"},{"name":"videosatellite","url":"https://github.com/nukam0s/videosatellite","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Web & Communities","emoji":"🛰️","tagline":"A complete business website for a telecom and security installer","summary":"A full public website and behind-the-scenes content manager for Vídeo Satélite, a Sesimbra company installing telecommunications and security systems. Visitors can browse services, read news, request a quote step by step, try a solar-panel savings simulator, ask partners for proposals, and send messages through a contact form. Staff get a protective admin area to manage pages, news, images, messages, search visibility settings, and site appearance, along with simple traffic statistics and protected accounts.","features":["Presents services, partners, news and company information","Guides visitors through a multi-step quote request","Includes a solar-panel savings and payback simulator","Collects contact messages and partner proposal requests","Lets staff manage pages, news, gallery, messages and site settings"],"image":"","tech":"PHP 8 (no framework), SQLite/PDO, PHPMailer, Tailwind local build, TOTP MFA"},{"name":"vps-sentinel","url":"https://github.com/nukam0s/vps-sentinel","demoUrl":"","visibility":"private","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Tools & Utilities","emoji":"🖥️","tagline":"A personal monitoring dashboard for your remote machines","summary":"A portable Windows dashboard that keeps an eye on your remote machines without installing anything on them, collecting processor, memory, disk, network, and process information over a secure connection. It checks whether services and websites respond, watches for suspicious logins, open ports and unusual activity, stores connection secrets in an encrypted vault, and alerts you through desktop notifications and a chat channel. It is made for owners of remote machines and small teams who want a simple, self-contained monitoring station.","features":["Watches processor, memory, disk, network and processes on remote machines","Runs ping and service health checks on a schedule","Flags security events like logins, open ports and unusual activity","Keeps access details in a locked, encrypted vault","Sends desktop and chat alerts, backs up folders and exports reports"],"image":"","tech":"Python · FastAPI, asyncssh, ping engine, SQLite vault, Windows portable UI"},{"name":"zoo-balance","url":"https://github.com/nukam0s/zoo-balance","demoUrl":"","visibility":"public","isFork":false,"forkOf":"","archived":false,"isNew":false,"category":"Tools & Utilities","emoji":"📈","tagline":"Your Zoo Code balance and usage at a glance","summary":"An editor add-on that keeps your Zoo Code balance visible in the status bar and opens a detailed summary when clicked. It shows spending and requests over recent days, a breakdown by mode, reuse savings, and refreshes automatically on a schedule. It is made for Zoo Code users who want to keep an eye on usage without opening a separate dashboard.","features":["Shows your current balance directly in the editor status bar","Summarises spending, requests and daily usage at a glance","Breaks down activity by mode and highlights reuse savings","Refreshes automatically at a chosen interval","Stores login details securely and lets you sign out or change them"],"image":"","tech":"TypeScript VS Code extension, SecretStorage sessions, cookie-based API client"}]};
   if (!DATA || !Array.isArray(DATA.repos)) { return; }
   var REPOS = DATA.repos;
 
@@ -1677,7 +2105,7 @@
   /* ------------------------------------------------------------------
      Filter state + URL hash (shareable, works offline)
      ------------------------------------------------------------------ */
-  var state = { q: '', cat: 'all', vis: 'all' };
+  var state = { q: '', cat: 'all', vis: 'all', sort: 'public' };
   var tokens = [];
 
   function computeTokens(q) {
@@ -1701,13 +2129,16 @@
     if (cat !== 'all' && categories.indexOf(cat) === -1) { cat = 'all'; }
     var vis = params.get('vis') || 'all';
     if (vis !== 'public' && vis !== 'private') { vis = 'all'; }
-    return { q: q, cat: cat, vis: vis };
+    var sort = params.get('sort') || 'public';
+    if (sort !== 'az' && sort !== 'cat') { sort = 'public'; }
+    return { q: q, cat: cat, vis: vis, sort: sort };
   }
   function stateToHash() {
     var p = new URLSearchParams();
     if (state.q.trim()) { p.set('q', state.q.trim()); }
     if (state.cat !== 'all') { p.set('cat', state.cat); }
     if (state.vis !== 'all') { p.set('vis', state.vis); }
+    if (state.sort !== 'public') { p.set('sort', state.sort); }
     var qs = p.toString();
     return qs ? '#projects?' + qs : '#projects';
   }
@@ -1727,7 +2158,7 @@
   }
 
   var initial = parseHash();
-  if (initial) { state.q = initial.q; state.cat = initial.cat; state.vis = initial.vis; }
+  if (initial) { state.q = initial.q; state.cat = initial.cat; state.vis = initial.vis; state.sort = initial.sort; }
 
   /* ------------------------------------------------------------------
      Card markup
@@ -1736,8 +2167,11 @@
     var vis = repo.visibility === 'public'
       ? '<span class="badge badge-public"><span class="badge-ico" aria-hidden="true">🌍</span> Public</span>'
       : '<span class="badge badge-private"><span class="badge-ico" aria-hidden="true">🔒</span> Private</span>';
+    var fresh = repo.isNew
+      ? '<span class="badge badge-new"><span class="badge-ico" aria-hidden="true">🆕</span> New</span>'
+      : '';
     var cat = '<span class="badge badge-cat"><span class="badge-dot" aria-hidden="true" style="background:' + esc(repo._accent) + '"></span>' + esc(repo.category) + '</span>';
-    return vis + cat;
+    return fresh + vis + cat;
   }
 
   function mediaHtml(repo) {
@@ -1757,6 +2191,10 @@
     var fork = (repo.isFork && repo.forkOf)
       ? '<p class="card-fork"><span aria-hidden="true">🍴</span> Friendly fork of <a href="https://github.com/' + esc(repo.forkOf) + '" target="_blank" rel="noopener noreferrer">' + esc(repo.forkOf) + '</a> — credit for the original goes to Fredolx.</p>'
       : '';
+    var demoUrl = String(repo.demoUrl || '').trim();
+    var demo = /^https?:\/\//i.test(demoUrl)
+      ? '<a class="card-demo" href="' + esc(demoUrl) + '" target="_blank" rel="noopener noreferrer">Try it <span aria-hidden="true">↗</span></a>'
+      : '';
     var foot = isPublic
       ? '<span class="card-open">Open on GitHub <span aria-hidden="true">↗</span></span>'
       : '<span class="card-open card-open--private"><span aria-hidden="true">🔒</span> Private — the link opens for the owner only</span>';
@@ -1766,6 +2204,7 @@
       ' data-name="' + esc(repo.name) + '"' +
       ' data-cat="' + esc(repo.category) + '"' +
       ' data-vis="' + esc(repo.visibility) + '"' +
+      (repo.isNew ? ' data-new="true"' : '') +
       (opts.featured ? ' data-featured="true"' : '') +
       (opts.hidden ? ' hidden' : '') + '>' +
       mediaHtml(repo) +
@@ -1778,7 +2217,7 @@
       '<p class="card-summary">' + esc(repo.summary) + '</p>' +
       '<ul class="card-features" role="list">' + features + '</ul>' +
       fork +
-      '<div class="card-foot">' + foot + '</div>' +
+      '<div class="card-foot">' + demo + foot + '</div>' +
     '</article>';
   }
 
@@ -1797,6 +2236,13 @@
   var emptyDetail = $('#empty-detail');
   var emptyClearBtn = $('#empty-clear');
   var countEl = $('#result-count');
+  var sortSelect = $('#sort-select');
+  var surpriseBtn = $('#surprise-btn');
+  var copyBtn = $('#copy-link-btn');
+  var copyLabel = $('#copy-link-label');
+  var srStatus = $('#sr-status');
+  var headerEl = $('.site-header');
+  var lastUpdatedEl = $('#last-updated');
 
   /* ------------------------------------------------------------------
      Render featured + full grid
@@ -1818,6 +2264,44 @@
   var cards = $all('.card', grid).map(function (el, index) {
     return { el: el, repo: sortedRepos[index] };
   });
+
+  /* ------------------------------------------------------------------
+     Sorting (Public first / A–Z / Category) + DOM order updates
+     ------------------------------------------------------------------ */
+  function cardByName(a, b) {
+    var na = a.repo.name.toLowerCase();
+    var nb = b.repo.name.toLowerCase();
+    return na < nb ? -1 : (na > nb ? 1 : 0);
+  }
+  function cardByPublicFirst(a, b) {
+    var va = a.repo.visibility === 'public' ? 0 : 1;
+    var vb = b.repo.visibility === 'public' ? 0 : 1;
+    if (va !== vb) { return va - vb; }
+    if (a.repo._catIndex !== b.repo._catIndex) { return a.repo._catIndex - b.repo._catIndex; }
+    return cardByName(a, b);
+  }
+  function cardByCategory(a, b) {
+    if (a.repo._catIndex !== b.repo._catIndex) { return a.repo._catIndex - b.repo._catIndex; }
+    return cardByName(a, b);
+  }
+  function sortedCards(mode) {
+    var list = cards.slice();
+    if (mode === 'az') { list.sort(cardByName); }
+    else if (mode === 'cat') { list.sort(cardByCategory); }
+    else { list.sort(cardByPublicFirst); }
+    return list;
+  }
+  function applyOrder(list) {
+    var current = $all('.card', grid);
+    var same = current.length === list.length;
+    if (same) {
+      for (var i = 0; i < list.length; i++) {
+        if (current[i] !== list[i].el) { same = false; break; }
+      }
+    }
+    if (same) { return; }
+    for (var j = 0; j < list.length; j++) { grid.appendChild(list[j].el); }
+  }
 
   // Relative preview images that fail to load disappear quietly.
   $all('.card-media img').forEach(function (img) {
@@ -1976,6 +2460,7 @@
     var hasFilters = !!(state.q.trim() || state.cat !== 'all' || state.vis !== 'all');
     if (clearAllBtn) { clearAllBtn.hidden = !hasFilters; }
     if (searchClear) { searchClear.hidden = !state.q; }
+    if (sortSelect) { sortSelect.value = state.sort; }
 
     updatePills();
 
@@ -1989,6 +2474,7 @@
   function refresh(opts) {
     opts = opts || {};
     tokens = computeTokens(state.q);
+    applyOrder(sortedCards(state.sort));
     var visible = 0;
     for (var i = 0; i < cards.length; i++) {
       var item = cards[i];
@@ -2061,13 +2547,326 @@
   window.addEventListener('hashchange', function () {
     var parsed = parseHash();
     if (!parsed) { return; }
-    if (parsed.q === state.q && parsed.cat === state.cat && parsed.vis === state.vis) { return; }
+    if (parsed.q === state.q && parsed.cat === state.cat && parsed.vis === state.vis && parsed.sort === state.sort) { return; }
     state.q = parsed.q;
     state.cat = parsed.cat;
     state.vis = parsed.vis;
+    state.sort = parsed.sort;
     if (searchInput) { searchInput.value = state.q; }
     refresh({ immediateHash: true });
   });
+
+  /* ------------------------------------------------------------------
+     Polite live announcements
+     ------------------------------------------------------------------ */
+  var srTimer = 0;
+  function announce(message) {
+    if (!srStatus) { return; }
+    if (srTimer) { clearTimeout(srTimer); }
+    srStatus.textContent = '';
+    srTimer = setTimeout(function () {
+      srStatus.textContent = message;
+      srTimer = 0;
+    }, 40);
+  }
+
+  /* ------------------------------------------------------------------
+     Sort control
+     ------------------------------------------------------------------ */
+  if (sortSelect) {
+    sortSelect.addEventListener('change', function () {
+      var value = sortSelect.value;
+      if (value !== 'az' && value !== 'cat') { value = 'public'; }
+      if (state.sort === value) { return; }
+      state.sort = value;
+      refresh({ immediateHash: true });
+      announce(value === 'az' ? 'Sorted A to Z' : (value === 'cat' ? 'Sorted by category' : 'Sorted public first'));
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Surprise me
+     ------------------------------------------------------------------ */
+  var surpriseCard = null;
+  var surpriseTimer = 0;
+  var lastPickName = '';
+
+  function surpriseMe() {
+    var toks = computeTokens(state.q);
+    var picks = cards.filter(function (item) { return matches(item.repo, state, toks); });
+    if (!picks.length) {
+      if (surpriseTimer) { clearTimeout(surpriseTimer); surpriseTimer = 0; }
+      if (surpriseCard) { surpriseCard.classList.remove('is-surprise'); surpriseCard = null; }
+      announce('Nothing to pick — no projects match the current filters.');
+      return;
+    }
+    var pool = picks;
+    if (picks.length > 1 && lastPickName) {
+      pool = picks.filter(function (item) { return item.repo.name !== lastPickName; });
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    lastPickName = pick.repo.name;
+
+    if (surpriseTimer) { clearTimeout(surpriseTimer); surpriseTimer = 0; }
+    if (surpriseCard && surpriseCard !== pick.el) { surpriseCard.classList.remove('is-surprise'); }
+    surpriseCard = pick.el;
+
+    showCard(pick.el, 0);
+    pick.el.classList.remove('is-surprise');
+    void pick.el.offsetWidth;
+    pick.el.classList.add('is-surprise');
+
+    try {
+      pick.el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    } catch (err) {
+      pick.el.scrollIntoView();
+    }
+
+    surpriseTimer = setTimeout(function () {
+      if (surpriseCard) { surpriseCard.classList.remove('is-surprise'); surpriseCard = null; }
+      surpriseTimer = 0;
+    }, 3400);
+
+    announce('Surprise pick: ' + pick.repo.name);
+  }
+
+  if (surpriseBtn) { surpriseBtn.addEventListener('click', surpriseMe); }
+
+  /* ------------------------------------------------------------------
+     Copy link to this view (clipboard API + fallback)
+     ------------------------------------------------------------------ */
+  var copyTimer = 0;
+  function legacyCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.setAttribute('aria-hidden', 'true');
+    area.style.position = 'fixed';
+    area.style.top = '0';
+    area.style.left = '-9999px';
+    area.style.opacity = '0';
+    var active = document.activeElement;
+    document.body.appendChild(area);
+    var ok = false;
+    try {
+      area.focus();
+      area.select();
+      if (typeof area.setSelectionRange === 'function') { area.setSelectionRange(0, area.value.length); }
+      ok = document.execCommand('copy');
+    } catch (err) {
+      ok = false;
+    }
+    document.body.removeChild(area);
+    if (active && typeof active.focus === 'function') {
+      try { active.focus({ preventScroll: true }); } catch (err2) { /* ignore */ }
+    }
+    return ok;
+  }
+
+  function setCopyState(ok) {
+    if (copyTimer) { clearTimeout(copyTimer); copyTimer = 0; }
+    if (copyBtn) {
+      copyBtn.classList.toggle('is-copied', ok);
+      copyBtn.classList.toggle('is-failed', !ok);
+      copyBtn.setAttribute('data-copy-state', ok ? 'copied' : 'failed');
+    }
+    if (copyLabel) { copyLabel.textContent = ok ? 'Link copied ✓' : 'Could not copy — select the address bar'; }
+    copyTimer = setTimeout(function () {
+      if (copyBtn) {
+        copyBtn.classList.remove('is-copied', 'is-failed');
+        copyBtn.removeAttribute('data-copy-state');
+      }
+      if (copyLabel) { copyLabel.textContent = 'Copy link to this view'; }
+      copyTimer = 0;
+    }, 2600);
+  }
+
+  function copyViewLink() {
+    writeHash(true);
+    var base = String(location.href).split('#')[0];
+    var url = base + stateToHash();
+    var done = function (ok) {
+      setCopyState(ok);
+      announce(ok ? 'Link copied to clipboard' : 'Could not copy the link automatically. Select the address bar to copy it.');
+    };
+    var clipboard = navigator.clipboard;
+    if (clipboard && typeof clipboard.writeText === 'function') {
+      try {
+        clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+      } catch (err) {
+        done(legacyCopy(url));
+      }
+    } else {
+      done(legacyCopy(url));
+    }
+  }
+
+  if (copyBtn) { copyBtn.addEventListener('click', copyViewLink); }
+
+  /* ------------------------------------------------------------------
+     Last updated (formatted from DATA.scanDate)
+     ------------------------------------------------------------------ */
+  function formatUpdated(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+    if (!m) { return ''; }
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var month = parseInt(m[2], 10) - 1;
+    var day = parseInt(m[3], 10);
+    if (month < 0 || month > 11 || day < 1 || day > 31) { return ''; }
+    return months[month] + ' ' + day + ', ' + m[1];
+  }
+  if (lastUpdatedEl && DATA.scanDate) {
+    var updatedText = formatUpdated(DATA.scanDate);
+    if (updatedText) {
+      lastUpdatedEl.textContent = updatedText;
+      lastUpdatedEl.setAttribute('datetime', DATA.scanDate);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Keyboard shortcuts + Konami meltdown toggle
+     ------------------------------------------------------------------ */
+  function isTypingTarget(target) {
+    if (!target || !target.tagName) { return false; }
+    var tag = target.tagName.toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || tag === 'select') { return true; }
+    if (target.isContentEditable) { return true; }
+    if (typeof target.closest === 'function' && target.closest('[contenteditable="true"], [contenteditable=""]')) { return true; }
+    return false;
+  }
+
+  function setVisibility(vis) {
+    if (vis !== 'all' && vis !== 'public' && vis !== 'private') { return; }
+    if (state.vis === vis) { return; }
+    state.vis = vis;
+    refresh({ immediateHash: true });
+  }
+
+  function cycleVisibility() {
+    var order = ['all', 'public', 'private'];
+    var next = order[(order.indexOf(state.vis) + 1) % order.length];
+    setVisibility(next);
+  }
+
+  var KONAMI = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', 'arrowright', 'arrowleft', 'arrowright', 'b', 'a'];
+  var konamiPos = 0;
+
+  function toggleMeltdown() {
+    var on = !document.body.classList.contains('meltdown');
+    document.body.classList.toggle('meltdown', on);
+    announce(on ? 'Meltdown mode on' : 'Meltdown mode off');
+  }
+
+  document.addEventListener('keydown', function (event) {
+    var typing = isTypingTarget(event.target);
+    var modified = !!(event.ctrlKey || event.altKey || event.metaKey);
+
+    if (typing) {
+      konamiPos = 0;
+    } else if (!modified) {
+      var key = String(event.key || '').toLowerCase();
+      if (key === KONAMI[konamiPos]) {
+        konamiPos++;
+        if (konamiPos === KONAMI.length) {
+          konamiPos = 0;
+          toggleMeltdown();
+        }
+      } else {
+        konamiPos = key === KONAMI[0] ? 1 : 0;
+      }
+    }
+
+    if (modified) { return; }
+
+    if (event.key === '/') {
+      if (typing || !searchInput) { return; }
+      event.preventDefault();
+      searchInput.focus();
+      return;
+    }
+
+    if (typing) { return; }
+
+    if (event.key === 'p' || event.key === 'P') {
+      event.preventDefault();
+      cycleVisibility();
+    }
+  });
+
+  /* ------------------------------------------------------------------
+     Nuclear easter egg: criticality pulse on the brand trefoil
+     ------------------------------------------------------------------ */
+  var criticalTimer = 0;
+  function criticalPulse() {
+    var body = document.body;
+    body.classList.remove('is-critical');
+    void body.offsetWidth;
+    body.classList.add('is-critical');
+    if (criticalTimer) { clearTimeout(criticalTimer); }
+    criticalTimer = setTimeout(function () {
+      body.classList.remove('is-critical');
+      criticalTimer = 0;
+    }, reduceMotion ? 900 : 1150);
+  }
+  var brandLink = $('.brand');
+  if (brandLink) { brandLink.addEventListener('click', criticalPulse); }
+
+  /* ------------------------------------------------------------------
+     Sticky header shadow + scrollspy
+     ------------------------------------------------------------------ */
+  function initScrollSpy() {
+    if (!headerEl) { return; }
+    var links = $all('.site-nav a[data-spy]');
+    if (!links.length) { return; }
+    var sections = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('data-spy');
+      var sec = id ? document.getElementById(id) : null;
+      if (sec && sections.indexOf(sec) === -1) { sections.push(sec); }
+    });
+    if (!sections.length) { return; }
+    sections.sort(function (a, b) {
+      return (a.compareDocumentPosition(b) & 4) ? -1 : 1;
+    });
+
+    var lastActive = null;
+    var spyRaf = 0;
+
+    function applySpy() {
+      spyRaf = 0;
+      var doc = document.documentElement;
+      var scrolled = window.pageYOffset || doc.scrollTop || 0;
+      headerEl.classList.toggle('is-stuck', scrolled > 6);
+
+      var atBottom = (scrolled + window.innerHeight) >= (doc.scrollHeight - 4);
+      var activeId = '';
+      if (atBottom) {
+        activeId = sections[sections.length - 1].id;
+      } else {
+        var probe = headerEl.offsetHeight + 72;
+        for (var i = 0; i < sections.length; i++) {
+          if (sections[i].getBoundingClientRect().top <= probe) { activeId = sections[i].id; }
+        }
+      }
+      if (activeId === lastActive) { return; }
+      lastActive = activeId;
+      links.forEach(function (link) {
+        var on = link.getAttribute('data-spy') === activeId;
+        link.classList.toggle('is-active', on);
+        if (on) { link.setAttribute('aria-current', 'true'); }
+        else { link.removeAttribute('aria-current'); }
+      });
+    }
+
+    function requestSpy() {
+      if (spyRaf) { return; }
+      spyRaf = requestAnimationFrame(applySpy);
+    }
+
+    window.addEventListener('scroll', requestSpy, { passive: true });
+    window.addEventListener('resize', requestSpy);
+    applySpy();
+  }
 
   /* ------------------------------------------------------------------
      Initial paint (state already parsed from the hash, if any)
@@ -2075,6 +2874,7 @@
   tokens = computeTokens(state.q);
   buildPills();
   if (searchInput) { searchInput.value = state.q; }
+  if (state.sort !== 'public') { applyOrder(sortedCards(state.sort)); }
   prepareCards();
 
   var initialVisible = 0;
@@ -2248,6 +3048,7 @@
   initCounters();
   attachSpotlight(grid);
   attachSpotlight(featuredGrid);
+  initScrollSpy();
 })();
 </script>
 </body>

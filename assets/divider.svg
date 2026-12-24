@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 40" width="1200" height="40" role="presentation" aria-hidden="true">
+  <defs>
+    <linearGradient id="leftGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5a00" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#ff7a18" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="rightGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.95"/>
+      <stop offset="0.65" stop-color="#ff5a00" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="trefoilGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe9a8"/>
+      <stop offset="0.5" stop-color="#ffb347"/>
+      <stop offset="1" stop-color="#ff5a00"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#ff7a18" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff4dc" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fff4dc" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lineClip">
+      <rect x="60" y="14" width="480" height="12" rx="6"/>
+      <rect x="660" y="14" width="480" height="12" rx="6"/>
+    </clipPath>
+  </defs>
+  <style><![CDATA[
+    .shine {
+      animation: shine 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes shine {
+      0% { transform: translateX(0); opacity: 0; }
+      8% { opacity: 1; }
+      70% { opacity: 1; }
+      85% { transform: translateX(1520px); opacity: 0; }
+      100% { transform: translateX(1520px); opacity: 0; }
+    }
+    .trefoil {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: trefoilPulse 3.4s ease-in-out infinite;
+    }
+    @keyframes trefoilPulse {
+      0%, 100% { transform: scale(0.94) rotate(-6deg); opacity: 0.9; }
+      50% { transform: scale(1.16) rotate(6deg); opacity: 1; }
+    }
+    .halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: haloPulse 3.4s ease-in-out infinite;
+    }
+    @keyframes haloPulse {
+      0%, 100% { transform: scale(0.85); opacity: 0.6; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+    .dot {
+      animation: dotBlink 3s ease-in-out infinite;
+    }
+    .dotL { animation-delay: -0.6s; }
+    .dotR { animation-delay: -1.5s; }
+    @keyframes dotBlink {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shine, .trefoil, .halo, .dot {
+        animation: none !important;
+      }
+      .shine { opacity: 0; }
+    }
+  ]]></style>
+  <rect x="60" y="18.5" width="480" height="3" rx="1.5" fill="url(#leftGrad)"/>
+  <rect x="660" y="18.5" width="480" height="3" rx="1.5" fill="url(#rightGrad)"/>
+  <g clip-path="url(#lineClip)">
+    <rect class="shine" x="-180" y="13" width="180" height="14" rx="7" fill="url(#shineGrad)"/>
+  </g>
+  <circle class="halo" cx="600" cy="20" r="19" fill="url(#coreGlow)"/>
+  <g transform="translate(600 20)">
+    <g class="trefoil">
+      <g transform="scale(0.11)" fill="url(#trefoilGrad)">
+        <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+        <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+        <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+        <circle r="14"/>
+      </g>
+    </g>
+  </g>
+  <circle class="dot dotL" cx="572" cy="20" r="3" fill="#ffb347"/>
+  <circle class="dot dotR" cx="628" cy="20" r="3" fill="#ff5a00"/>
+</svg>

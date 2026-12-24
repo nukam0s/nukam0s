@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" width="1200" height="430" role="img" aria-labelledby="heroTitle heroDesc">
+  <title id="heroTitle">nuke — 44 projects, 8 public, 36 private and 1 credited fork</title>
+  <desc id="heroDesc">An animated dark banner with the name nuke in molten orange letters over a glowing reactor core and spinning atomic orbits, framed by radiation trefoils, rising embers and hazard stripes. Count chips read: 44 projects, 8 public, 36 private and 1 credited fork.</desc>
+  <defs>
+    <clipPath id="heroClip">
+      <rect x="0" y="0" width="1200" height="430" rx="28"/>
+    </clipPath>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0605"/>
+      <stop offset="0.5" stop-color="#1a0b06"/>
+      <stop offset="1" stop-color="#070303"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0.45" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.6"/>
+    </radialGradient>
+    <radialGradient id="coreGrad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe9a8" stop-opacity="0.92"/>
+      <stop offset="0.22" stop-color="#ffb347" stop-opacity="0.68"/>
+      <stop offset="0.5" stop-color="#ff7a18" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffb347" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff5a00" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#ff5a00" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowYellow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd23f" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff4dc"/>
+      <stop offset="0.3" stop-color="#ffd23f"/>
+      <stop offset="0.62" stop-color="#ff9a2e"/>
+      <stop offset="1" stop-color="#ff5a00"/>
+    </linearGradient>
+    <linearGradient id="underlineGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5a00"/>
+      <stop offset="0.5" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ff7a18"/>
+    </linearGradient>
+    <linearGradient id="trefoilGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/>
+      <stop offset="0.55" stop-color="#ff9a2e"/>
+      <stop offset="1" stop-color="#ff5a00"/>
+    </linearGradient>
+    <linearGradient id="shimmerGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff4dc" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff4dc" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#fff4dc" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="hazard" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="24" height="24" fill="#ff7a18"/>
+      <rect width="12" height="24" fill="#ffd23f"/>
+    </pattern>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48,0 L0,0 L0,48" fill="none" stroke="#ff7a18" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+    <filter id="softBlur" x="-40%" y="-80%" width="180%" height="260%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <style><![CDATA[
+    text {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    .fade-up { animation: fadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .orb { transform-box: fill-box; transform-origin: center; }
+    .orb1 { animation: floatA 14s ease-in-out infinite alternate; }
+    .orb2 { animation: floatB 18s ease-in-out infinite alternate; }
+    .orb3 { animation: floatA 12s ease-in-out -3s infinite alternate-reverse; }
+    .orb4 { animation: floatB 16s ease-in-out -5s infinite alternate; }
+    @keyframes floatA {
+      from { transform: translate(0, 0) scale(1); opacity: 0.75; }
+      to { transform: translate(26px, -22px) scale(1.08); opacity: 1; }
+    }
+    @keyframes floatB {
+      from { transform: translate(0, 0) scale(1.04); opacity: 0.75; }
+      to { transform: translate(-30px, 18px) scale(0.96); opacity: 1; }
+    }
+    .core-pulse { transform-box: fill-box; transform-origin: center; animation: corePulse 5.5s ease-in-out infinite; }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.72; }
+      50% { transform: scale(1.08); opacity: 1; }
+    }
+    .ring { transform-box: fill-box; transform-origin: center; animation: ringPulse 7s ease-in-out infinite; }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(0.97) rotate(0deg); opacity: 0.55; }
+      50% { transform: scale(1.03) rotate(6deg); opacity: 1; }
+    }
+    .orbit { transform-box: fill-box; transform-origin: center; }
+    .orbit-a { animation: spin 26s linear infinite; }
+    .orbit-b { animation: spin 36s linear infinite reverse; }
+    .orbit-c { animation: spin 48s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .electron { transform-box: fill-box; transform-origin: center; animation: electronPulse 3.2s ease-in-out infinite; }
+    @keyframes electronPulse {
+      0%, 100% { transform: scale(0.75); opacity: 0.55; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+    .trefoil-rot { transform-box: fill-box; transform-origin: center; animation: spin 74s linear infinite; }
+    .trefoil-rot--rev { animation: spin 92s linear infinite reverse; }
+    .trefoil-pulse { transform-box: fill-box; transform-origin: center; animation: trefoilPulse 6s ease-in-out infinite; }
+    @keyframes trefoilPulse {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 1; }
+    }
+    .ember { transform-box: fill-box; transform-origin: center; opacity: 0.75; animation: emberRise 7s ease-in infinite; }
+    @keyframes emberRise {
+      0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      12% { opacity: 0.9; }
+      70% { opacity: 0.7; }
+      100% { transform: translate(var(--dx, 12px), -230px) scale(1.05); opacity: 0; }
+    }
+    .star { transform-box: fill-box; transform-origin: center; opacity: 0.8; animation: twinkle 3.8s ease-in-out infinite; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.4; }
+      50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+    }
+    .sweep { opacity: 0; animation: sweep 6s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite; }
+    @keyframes sweep {
+      0% { transform: translateX(0); opacity: 0; }
+      10% { opacity: 0.9; }
+      55% { opacity: 0.9; }
+      70% { transform: translateX(1720px); opacity: 0; }
+      100% { transform: translateX(1720px); opacity: 0; }
+    }
+    .title-glow { animation: glowPulse 4.5s ease-in-out 1.2s infinite; }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.95; }
+    }
+    .underline {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 0;
+      animation: draw 1.3s ease-out 0.4s both, lineGlow 4s ease-in-out 2s infinite;
+    }
+    @keyframes draw {
+      from { stroke-dashoffset: 420; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes lineGlow {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+    .wave { animation: waveShift 16s linear infinite; }
+    .wave2 { animation-duration: 22s; animation-direction: reverse; }
+    @keyframes waveShift {
+      from { transform: translateX(0); }
+      to { transform: translateX(-300px); }
+    }
+    .chips { filter: drop-shadow(0 8px 18px rgba(255, 90, 0, 0.3)); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up, .orb, .core-pulse, .ring, .orbit, .electron, .trefoil-rot, .trefoil-pulse,
+      .ember, .star, .sweep, .title-glow, .underline, .wave {
+        animation: none !important;
+      }
+      .sweep { opacity: 0; }
+      .ember { opacity: 0.7; }
+    }
+  ]]></style>
+  <g clip-path="url(#heroClip)">
+    <rect x="0" y="0" width="1200" height="430" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="430" fill="url(#grid)"/>
+    <rect x="0" y="0" width="1200" height="430" fill="url(#vignette)"/>
+
+    <circle class="orb orb1" cx="160" cy="92" r="230" fill="url(#glowOrange)"/>
+    <circle class="orb orb2" cx="1050" cy="310" r="240" fill="url(#glowAmber)"/>
+    <circle class="orb orb3" cx="840" cy="36" r="170" fill="url(#glowYellow)"/>
+    <circle class="orb orb4" cx="330" cy="420" r="190" fill="url(#glowOrange)"/>
+
+    <g transform="translate(600 176)" opacity="0.075" fill="#ff9a2e">
+      <g class="trefoil-rot">
+        <g transform="scale(2.5)">
+          <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+          <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+          <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+          <circle r="14"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(600 172)">
+      <circle class="ring" r="238" fill="none" stroke="#ff7a18" stroke-opacity="0.28" stroke-width="1.6" stroke-dasharray="5 11"/>
+    </g>
+
+    <g class="core-pulse">
+      <circle cx="600" cy="172" r="278" fill="url(#coreGrad)"/>
+    </g>
+
+    <g transform="translate(600 172)">
+      <g transform="rotate(-24)">
+        <g class="orbit orbit-a">
+          <ellipse rx="330" ry="102" fill="none" stroke="#ffb347" stroke-opacity="0.4" stroke-width="1.6"/>
+          <circle class="electron" cx="323.5" cy="0" r="6.5" fill="#ffe9a8"/>
+        </g>
+      </g>
+      <g transform="rotate(28)">
+        <g class="orbit orbit-b">
+          <ellipse rx="300" ry="90" fill="none" stroke="#ff7a18" stroke-opacity="0.38" stroke-width="1.6"/>
+          <circle class="electron" cx="-294" cy="0" r="5.5" fill="#ffb347" style="animation-delay: -1.2s"/>
+        </g>
+      </g>
+      <g transform="rotate(76)">
+        <g class="orbit orbit-c">
+          <ellipse rx="262" ry="74" fill="none" stroke="#ffd23f" stroke-opacity="0.28" stroke-width="1.4"/>
+          <circle class="electron" cx="257.5" cy="0" r="4.5" fill="#fff4dc" style="animation-delay: -2.1s"/>
+        </g>
+      </g>
+    </g>
+
+    <g transform="translate(80 78)">
+      <circle r="86" fill="url(#glowAmber)" opacity="0.55"/>
+      <g class="trefoil-pulse">
+        <g class="trefoil-rot">
+          <circle r="46" fill="none" stroke="#ff5a00" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="3 6"/>
+          <g transform="scale(0.4)" fill="url(#trefoilGrad)">
+            <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+            <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+            <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+            <circle r="14"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(1120 78)">
+      <circle r="86" fill="url(#glowAmber)" opacity="0.55"/>
+      <g class="trefoil-pulse" style="animation-delay: -2.4s">
+        <g class="trefoil-rot trefoil-rot--rev">
+          <circle r="46" fill="none" stroke="#ff5a00" stroke-opacity="0.4" stroke-width="1.4" stroke-dasharray="3 6"/>
+          <g transform="scale(0.4)" fill="url(#trefoilGrad)">
+            <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+            <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+            <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+            <circle r="14"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(88 360)" opacity="0.6">
+      <g class="trefoil-pulse" style="animation-delay: -3.6s">
+        <g class="trefoil-rot">
+          <g transform="scale(0.27)" fill="url(#trefoilGrad)">
+            <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+            <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+            <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+            <circle r="14"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(1112 360)" opacity="0.6">
+      <g class="trefoil-pulse" style="animation-delay: -1.4s">
+        <g class="trefoil-rot trefoil-rot--rev">
+          <g transform="scale(0.27)" fill="url(#trefoilGrad)">
+            <path d="M-50,-86.6 A100,100 0 0 1 50,-86.6 L17,-29.44 A34,34 0 0 0 -17,-29.44 Z"/>
+            <path d="M100,0 A100,100 0 0 1 50,86.6 L17,29.44 A34,34 0 0 0 34,0 Z"/>
+            <path d="M-50,86.6 A100,100 0 0 1 -100,0 L-34,0 A34,34 0 0 0 -17,29.44 Z"/>
+            <circle r="14"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <g>
+      <circle class="ember" cx="92" cy="398" r="2.8" fill="#ffb347" style="--dx: 16px; animation-duration: 7.4s; animation-delay: -1.3s"/>
+      <circle class="ember" cx="156" cy="384" r="2" fill="#ffd23f" style="--dx: -10px; animation-duration: 6.2s; animation-delay: -2.8s"/>
+      <circle class="ember" cx="224" cy="406" r="3.1" fill="#ff7a18" style="--dx: 12px; animation-duration: 8.2s; animation-delay: -0.4s"/>
+      <circle class="ember" cx="286" cy="388" r="1.8" fill="#ffe9a8" style="--dx: -14px; animation-duration: 5.8s; animation-delay: -4.1s"/>
+      <circle class="ember" cx="352" cy="410" r="2.4" fill="#ff9a2e" style="--dx: 8px; animation-duration: 7s; animation-delay: -3.3s"/>
+      <circle class="ember" cx="430" cy="392" r="1.7" fill="#ffb347" style="--dx: -12px; animation-duration: 6.6s; animation-delay: -5s"/>
+      <circle class="ember" cx="498" cy="402" r="2.6" fill="#ffd23f" style="--dx: 14px; animation-duration: 8s; animation-delay: -1.9s"/>
+      <circle class="ember" cx="566" cy="386" r="1.6" fill="#ff7a18" style="--dx: 10px; animation-duration: 6s; animation-delay: -0.8s"/>
+      <circle class="ember" cx="640" cy="404" r="2.2" fill="#ffb347" style="--dx: -16px; animation-duration: 7.8s; animation-delay: -4.6s"/>
+      <circle class="ember" cx="706" cy="390" r="1.9" fill="#ffe9a8" style="--dx: 12px; animation-duration: 6.4s; animation-delay: -2.4s"/>
+      <circle class="ember" cx="774" cy="406" r="3" fill="#ff7a18" style="--dx: -8px; animation-duration: 8.6s; animation-delay: -3.9s"/>
+      <circle class="ember" cx="838" cy="388" r="1.7" fill="#ffd23f" style="--dx: 14px; animation-duration: 5.6s; animation-delay: -1.1s"/>
+      <circle class="ember" cx="902" cy="402" r="2.5" fill="#ff9a2e" style="--dx: -12px; animation-duration: 7.2s; animation-delay: -5.4s"/>
+      <circle class="ember" cx="968" cy="388" r="1.8" fill="#ffb347" style="--dx: 10px; animation-duration: 6.8s; animation-delay: -0.2s"/>
+      <circle class="ember" cx="1036" cy="404" r="2.7" fill="#ffd23f" style="--dx: -14px; animation-duration: 8.4s; animation-delay: -2.9s"/>
+      <circle class="ember" cx="1104" cy="394" r="2" fill="#ff7a18" style="--dx: 12px; animation-duration: 7.6s; animation-delay: -4.3s"/>
+    </g>
+
+    <g transform="translate(160 128)">
+      <g class="star" style="animation-delay: -0.4s">
+        <path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z" fill="#ffd23f"/>
+      </g>
+    </g>
+    <g transform="translate(1040 128)">
+      <g class="star" style="animation-delay: -1.7s">
+        <path d="M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" fill="#ffe9a8"/>
+      </g>
+    </g>
+    <g transform="translate(255 86)">
+      <g class="star" style="animation-delay: -2.6s">
+        <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#ffb347"/>
+      </g>
+    </g>
+    <g transform="translate(952 92)">
+      <g class="star" style="animation-delay: -1.1s">
+        <path d="M0,-9 L2.2,-2.2 L9,0 L2.2,2.2 L0,9 L-2.2,2.2 L-9,0 L-2.2,-2.2 Z" fill="#ffd23f"/>
+      </g>
+    </g>
+    <g transform="translate(1090 262)">
+      <g class="star" style="animation-delay: -3.1s">
+        <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#ff9a2e"/>
+      </g>
+    </g>
+    <g transform="translate(104 236)">
+      <g class="star" style="animation-delay: -2s">
+        <path d="M0,-7 L1.8,-1.8 L7,0 L1.8,1.8 L0,7 L-1.8,1.8 L-7,0 L-1.8,-1.8 Z" fill="#ffe9a8"/>
+      </g>
+    </g>
+
+    <rect x="0" y="0" width="1200" height="8" fill="url(#hazard)"/>
+    <rect x="0" y="0" width="1200" height="8" fill="#000000" fill-opacity="0.25"/>
+    <rect class="sweep" x="-260" y="0" width="260" height="8" fill="url(#shimmerGrad)"/>
+
+    <g class="wave wave1">
+      <path d="M-300,412 Q-225,386 -150,412 T0,412 T150,412 T300,412 T450,412 T600,412 T750,412 T900,412 T1050,412 T1200,412 T1350,412 T1500,412 L1500,432 L-300,432 Z" fill="#ff5a00" fill-opacity="0.2"/>
+    </g>
+    <g class="wave wave2">
+      <path d="M-300,420 Q-225,396 -150,420 T0,420 T150,420 T300,420 T450,420 T600,420 T750,420 T900,420 T1050,420 T1200,420 T1350,420 T1500,420 L1500,432 L-300,432 Z" fill="#ffb347" fill-opacity="0.18"/>
+    </g>
+
+    <g class="fade-up" style="animation-delay: 0.1s">
+      <text class="title-glow" aria-hidden="true" x="600" y="214" text-anchor="middle" font-size="150" font-weight="800" letter-spacing="3" fill="#ff7a18" filter="url(#softBlur)">nuke</text>
+      <text x="600" y="214" text-anchor="middle" font-size="150" font-weight="800" letter-spacing="3" fill="url(#titleGrad)" stroke="#1b0802" stroke-width="7" stroke-linejoin="round" paint-order="stroke">nuke</text>
+    </g>
+
+    <path class="underline" d="M446,250 C486,238 526,262 566,250 C606,238 646,262 686,250 C714,242 734,246 754,248" fill="none" stroke="url(#underlineGrad)" stroke-width="8" stroke-linecap="round"/>
+
+    <g class="chips">
+      <g class="fade-up" style="animation-delay: 0.55s">
+        <rect x="294" y="300" width="146" height="46" rx="23" fill="#1c0c06" fill-opacity="0.82" stroke="#ff7a18" stroke-opacity="0.6" stroke-width="1.4"/>
+        <circle cx="317" cy="323" r="4.2" fill="#ffd23f"/>
+        <text x="331" y="329" font-size="17.5" font-weight="600" fill="#fff4e6">44 projects</text>
+      </g>
+      <g class="fade-up" style="animation-delay: 0.68s">
+        <rect x="452" y="300" width="122" height="46" rx="23" fill="#1c0c06" fill-opacity="0.82" stroke="#ff7a18" stroke-opacity="0.6" stroke-width="1.4"/>
+        <circle cx="475" cy="323" r="4.2" fill="#ffe9a8"/>
+        <text x="489" y="329" font-size="17.5" font-weight="600" fill="#fff4e6">8 public</text>
+      </g>
+      <g class="fade-up" style="animation-delay: 0.81s">
+        <rect x="586" y="300" width="130" height="46" rx="23" fill="#1c0c06" fill-opacity="0.82" stroke="#ff7a18" stroke-opacity="0.6" stroke-width="1.4"/>
+        <circle cx="609" cy="323" r="4.2" fill="#ff7a18"/>
+        <text x="623" y="329" font-size="17.5" font-weight="600" fill="#fff4e6">36 private</text>
+      </g>
+      <g class="fade-up" style="animation-delay: 0.94s">
+        <rect x="728" y="300" width="178" height="46" rx="23" fill="#1c0c06" fill-opacity="0.82" stroke="#ff7a18" stroke-opacity="0.6" stroke-width="1.4"/>
+        <circle cx="751" cy="323" r="4.2" fill="#ffb347"/>
+        <text x="765" y="329" font-size="17.5" font-weight="600" fill="#fff4e6">1 credited fork</text>
+      </g>
+    </g>
+
+    <rect x="1.5" y="1.5" width="1197" height="427" rx="26.5" fill="none" stroke="#ff7a18" stroke-opacity="0.28" stroke-width="1.5"/>
+  </g>
+</svg>
